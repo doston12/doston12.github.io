@@ -82,19 +82,18 @@ how to contact the owner; print view is a clean CV.
 
 ## Phase 4: User Story 6 - Publishing pipeline and hosting (P2)
 
-**Goal**: Push to `main` publishes to AWS only when all gates pass.
+**Goal**: Push to `main` publishes to GitHub Pages only when all gates pass.
 **Independent Test**: A PR with a broken link or missing field fails CI; merging a valid change
 updates the live site.
 
-- [x] T030 [P] [US6] CDK app `infra/package.json`, `infra/cdk.json`, `infra/bin/app.ts`, `infra/tsconfig.json`
-- [x] T031 [US6] `infra/lib/site-stack.ts`: private S3 bucket, CloudFront + OAC, response headers policy per contracts/hosting-and-gates.md, custom 404, optional `domainName` context → ACM (us-east-1) + Route 53 records, AWS Budget 5 USD with 80% alert, outputs
-- [x] T032 [P] [US6] CloudFront Function `infra/functions/url-rewrite.js`: index.html rewrite, trailing-slash 301, www→apex 301; unit test `infra/test/url-rewrite.test.ts`
-- [x] T033 [P] [US6] `infra/lib/github-oidc-stack.ts`: GitHub OIDC provider + deploy role limited to repo `main`, permissions only s3 sync to site bucket + CloudFront invalidation
-- [x] T034 [US6] CDK assertion tests `infra/test/site-stack.test.ts`, `infra/test/github-oidc-stack.test.ts` (bucket private, OAC, headers, HTTPS redirect, budget, least-privilege role)
-- [x] T035 [US6] `.github/workflows/ci.yml`: Node 24, install, G1–G7 on PR and push, upload Playwright/LHCI reports
-- [x] T036 [US6] `.github/workflows/deploy.yml`: on push to `main` after CI → OIDC role → `aws s3 sync` with cache headers per contract → CloudFront invalidation → live smoke (G8)
+> Amended 2026-12-12: AWS hosting (former T030–T034, T036) replaced by GitHub Pages.
+
+- [x] T030 [US6] Remove AWS CDK infrastructure (`infra/`) and the AWS deploy workflow
+- [x] T031 [US6] Content-Security-Policy as `<meta>` tag from `src/lib/security.ts` in `src/layouts/BaseLayout.astro`, unit test `tests/unit/security.test.ts`
+- [x] T035 [US6] `.github/workflows/ci.yml`: Node 24, install, G1–G6 on PR and as reusable workflow, upload Playwright/LHCI reports
+- [x] T036 [US6] `.github/workflows/pages.yml`: on push to `main` → gates → build with Pages URL (fail if served from a sub-path) → deploy to Pages → live smoke (G8)
 - [x] T037 [P] [US6] `.github/workflows/link-check.yml`: weekly external link check, opens/updates an issue on failure (G9)
-- [x] T038 [P] [US6] `tests/e2e/live-smoke.spec.ts` (tagged `@live`): every route 200, security headers present, HTTPS redirect
+- [x] T038 [P] [US6] `tests/e2e/live-smoke.spec.ts` (tagged `@live`): every route 200, CSP meta present, 404 page, trailing-slash redirect, HTTPS redirect
 
 ---
 
@@ -161,7 +160,7 @@ on page; no-JS shows link.
 - [ ] T064 [DESIGN] Final print styling in `src/styles/print.css`; re-run print test
 - [ ] T065 [DESIGN] Social preview image `public/og-default.png` and favicon in final design
 - [ ] T066 Owner replaces placeholder content with real CV, posts, projects, courses, books
-- [ ] T067 Owner registers domain; deploy `SiteStack` with `-c domainName=<domain>`; update `SITE_URL`
+- [ ] T067 Owner creates the `<username>.github.io` repository, enables Pages (source: GitHub Actions) and pushes; optional custom domain later
 - [ ] T068 Run quickstart.md end to end; all gates green; tag `v1.0.0`
 
 ---
@@ -183,6 +182,6 @@ on page; no-JS shows link.
 ## Implementation Strategy
 
 1. MVP: Setup → Foundational → US1 → local gates green.
-2. Publish: US6 → first deploy to `*.cloudfront.net` (owner approves AWS deploy).
+2. Publish: US6 → first deploy to `<username>.github.io`.
 3. Increment: US2 → US3 → US4 → US5, each releasable on its own.
-4. Design and domain when the owner is ready.
+4. Design (and optional custom domain) when the owner is ready.

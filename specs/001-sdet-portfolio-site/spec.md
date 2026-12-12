@@ -12,7 +12,7 @@ down to see where I worked and what I did). Sections: about me + CV, blog (topic
 SDET, AI QA), portfolio and other projects (links, what it is, how to use it), courses I teach
 (mostly text, optional YouTube video embedded), and my library (reviews of books I have read and
 finished). Contact: email and LinkedIn only. Minimal, simple, professional; no made-up metrics, no
-irrelevant certificates. Hosted on AWS as a proper website."
+irrelevant certificates. Hosted on AWS as a proper website." Amended 2026-12-12: host on GitHub Pages instead (owner does not want to run hosting).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -284,8 +284,9 @@ publishing time target the review is live, and nothing else in the repository ch
   MUST NOT require changing layout code.
 - **FR-028**: Publishing MUST be blocked when content validation, link checks, accessibility
   checks, page smoke tests or performance budgets fail.
-- **FR-029**: The site MUST be served over HTTPS on a custom domain from AWS, with security
-  headers per the constitution.
+- **FR-029**: The site MUST be served over HTTPS by GitHub Pages from the domain root
+  (`<username>.github.io`, or a custom domain later), with a Content-Security-Policy per the
+  constitution.
 - **FR-030**: Visitor analytics, if enabled, MUST be cookieless and require no consent banner.
 
 ### Key Entities
@@ -322,8 +323,8 @@ publishing time target the review is live, and nothing else in the repository ch
   reported to the owner within one week.
 - **SC-006**: The printed home page fits a complete CV in at most 3 pages with no cut-off
   entries.
-- **SC-007**: The site stays available at least 99.9% of the time and costs no more than about
-  5 USD per month to run at personal-site traffic levels (excluding domain registration).
+- **SC-007**: The site costs nothing to host and needs no server maintenance by the owner
+  (excluding an optional custom domain).
 - **SC-008**: The site contains zero unsourced numeric claims and zero non-recognised
   certificates, checked at every content review.
 
@@ -340,7 +341,5 @@ publishing time target the review is live, and nothing else in the repository ch
 - The library lists finished books only, with a short takeaway and full review; no ratings.
 - Blog topics start as Full-stack QA, SDET and AI QA.
 - Site language is English only.
-- A custom domain will be registered or already exists; its name is decided during planning
-  and does not affect this specification.
-- Hosting is on AWS per the constitution; infrastructure details are decided in the plan.
+- Hosting is GitHub Pages; a custom domain is optional and can be added later.
 - Past employers and clients may be described generically when confidentiality requires it.

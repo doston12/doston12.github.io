@@ -1,7 +1,7 @@
 ---
 name: This website
 tagline: A personal site built and tested like a product, with quality gates that block every bad deploy.
-technologies: [Astro, TypeScript, Playwright, axe-core, Lighthouse CI, AWS CDK, GitHub Actions]
+technologies: [Astro, TypeScript, Playwright, axe-core, Lighthouse CI, GitHub Actions, GitHub Pages]
 status: active
 role: Author
 links:
@@ -13,7 +13,7 @@ featured: true
 ## Overview
 
 The site you are reading. Content is Markdown and YAML in a Git repository; every change passes
-automated checks before it reaches AWS.
+automated checks before it is published.
 
 ## Problem
 

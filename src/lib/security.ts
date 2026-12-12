@@ -1,4 +1,7 @@
-/** Security headers from contracts/hosting-and-gates.md. Single source for the stack and its tests. */
+/**
+ * GitHub Pages cannot send custom response headers, so the Content-Security-Policy is set with
+ * a <meta> tag (contracts/hosting-and-gates.md). frame-ancestors is not allowed in a meta CSP.
+ */
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "img-src 'self' data: https://i.ytimg.com",
@@ -7,8 +10,5 @@ export const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline'",
   "base-uri 'self'",
   "form-action 'none'",
-  "frame-ancestors 'none'",
   "object-src 'none'",
 ].join('; ');
-
-export const PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=(), interest-cohort=()';

@@ -2,8 +2,8 @@
 
 **Feature**: 001-sdet-portfolio-site | **Date**: 2026-12-12
 
-Owner decisions taken as input: recommended stack accepted (Astro, plain CSS, AWS S3 +
-CloudFront + Route 53 + ACM via CDK, Playwright, GitHub Actions with OIDC); no domain owned yet;
+Owner decisions taken as input: recommended stack accepted (Astro, plain CSS, Playwright, GitHub Actions); hosting
+changed from AWS to GitHub Pages on 2026-12-12; no domain owned yet;
 code lives in a public GitHub repository.
 
 ## R1. Site generator
@@ -71,32 +71,25 @@ code lives in a public GitHub repository.
 - **Rationale**: Defeats naive harvesters, keeps one-click contact for humans.
 - **Alternatives considered**: Contact form (rejected by owner); plain `mailto:` (spam).
 
-## R7. Hosting on AWS
+## R7. Hosting (amended 2026-12-12)
 
-- **Decision**: Private S3 bucket + CloudFront distribution with Origin Access Control;
-  CloudFront Function for clean URLs (`/blog/post/` → `/blog/post/index.html`) and
-  `www` → apex redirect; Response Headers Policy for HSTS, CSP, X-Content-Type-Options,
-  Referrer-Policy, Permissions-Policy, frame-ancestors none; custom 404 page;
-  ACM certificate (us-east-1) and Route 53 hosted zone when a domain exists.
-- **Rationale**: Static-first, pay-per-use. Expected cost: Route 53 hosted zone 0.50 USD/month,
-  S3 and CloudFront within or near free tier at personal traffic → well under 5 USD/month
-  (SC-007). CloudFront SLA covers the 99.9% availability target.
-- **Alternatives considered**: AWS Amplify Hosting (simpler, but less control over headers
-  and less infrastructure-as-code showcase); EC2/Lightsail (always-on cost, patching).
-- **Domain**: The owner has no domain yet. The CDK stack takes the domain as optional context;
-  without it the site deploys on the `*.cloudfront.net` address so work is not blocked.
-  Registering via Route 53 Domains (for example a `.com` or `.dev`, roughly 12–20 USD/year)
-  keeps DNS in AWS. Domain registration is a manual, owner-approved step.
+- **Decision**: GitHub Pages, published by GitHub Actions (`actions/deploy-pages`) from the public
+  repository. Served from the domain root: repository named `<username>.github.io`, or a custom
+  domain added later in Settings → Pages.
+- **Rationale**: The owner does not want to run hosting. The site is fully static, so Pages covers
+  every requirement at zero cost with automatic HTTPS. GitHub Pages serves `404.html` with a 404
+  status and redirects `/path` to `/path/`.
+- **Trade-offs accepted**: no custom response headers (CSP moves to a `<meta>` tag;
+  `frame-ancestors`, HSTS settings and cache headers are GitHub's defaults); no server-side
+  features.
+- **Alternatives considered**: AWS S3 + CloudFront via CDK (original plan; dropped as
+  unnecessary hosting work); Netlify/Vercel (also free, but another account and service).
+- **Root path**: all internal links are root-relative (`/blog/`). The workflow fails if Pages
+  reports a sub-path (a repo not named `<username>.github.io` without a custom domain).
 
-## R8. Infrastructure as code
+## R8. Infrastructure as code (dropped 2026-12-12)
 
-- **Decision**: AWS CDK v2 in TypeScript, in `infra/` with its own `package.json`. Stacks:
-  `SiteStack` (bucket, distribution, function, headers, optional cert/DNS, budget alarm) and
-  `GithubOidcStack` (GitHub OIDC provider + least-privilege deploy role restricted to this
-  repo's `main` branch). CDK assertion tests with Jest/Vitest.
-- **Rationale**: Same language as the site; CDK unit tests are another testing showcase.
-- **Alternatives considered**: Terraform (good, but a second language/toolchain); SAM (aimed at
-  serverless apps, not static hosting).
+No infrastructure to define: GitHub Pages hosts the build output.
 
 ## R9. Testing and quality gates (Principle V)
 
@@ -108,28 +101,23 @@ code lives in a public GitHub repository.
 | Page smoke tests (every route, nav, 404, no-JS, print view) | Playwright | every PR and main |
 | Accessibility (WCAG 2.2 AA rules) | `@axe-core/playwright` on every route | every PR and main |
 | Performance/SEO/best-practices ≥ 95 | Lighthouse CI on home + one page per section | every PR and main |
-| Infrastructure assertions | CDK assertions tests | every PR and main |
 | External links (GitHub, YouTube, LinkedIn, cert verification) | linkinator, scheduled weekly; opens a GitHub issue | weekly cron |
-| Post-deploy smoke | Playwright against the live URL | after deploy |
+| Post-deploy smoke | Playwright against the live GitHub Pages URL | after deploy |
 
 - **Rationale**: Each spec success criterion maps to an automated check.
 - **Alternatives considered**: Cypress (fine, but Playwright handles multiple browsers,
   JS-disabled contexts and print media emulation natively).
 
-## R10. CI/CD
+## R10. CI/CD (amended 2026-12-12)
 
-- **Decision**: GitHub Actions. `ci.yml` runs all gates on pull requests and pushes.
-  `deploy.yml` on push to `main`: rerun gates → assume AWS role via OIDC → `aws s3 sync dist/`
-  with cache headers (hashed assets immutable, HTML no-cache) → CloudFront invalidation →
-  live smoke test. `link-check.yml` weekly. Branch protection on `main` requires CI.
-- **Rationale**: No long-lived AWS keys in a public repo; deploys are blocked by any failing
-  gate (FR-028).
-- **Alternatives considered**: CDK `BucketDeployment` for content (slower, mixes infra and
-  content deploys); GitLab CI (code lives on GitHub).
+- **Decision**: GitHub Actions. `ci.yml` runs all gates on pull requests. `pages.yml` on push to
+  `main`: rerun gates → build with the Pages URL → upload artifact → deploy to Pages → live
+  smoke test. `link-check.yml` weekly. Branch protection on `main` requires CI.
+- **Rationale**: Deploys are blocked by any failing gate (FR-028); no credentials to manage.
 
 ## R11. Analytics (FR-030)
 
-- **Decision**: None in the first release. CloudFront standard logs or a cookieless service
+- **Decision**: None in the first release. A cookieless service
   (for example Plausible or a self-hosted alternative) can be added later as a separate spec.
 - **Rationale**: Keeps scope and cost down; no consent banner needed.
 
@@ -143,5 +131,5 @@ code lives in a public GitHub repository.
 
 ## Open items (not blocking)
 
-- Domain name choice and registration (owner action).
+- Optional custom domain (owner action, any time).
 - Owner's real CV content, photo, certifications and first posts.

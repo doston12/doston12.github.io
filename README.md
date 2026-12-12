@@ -2,9 +2,9 @@
 
 A personal site whose home page is a CV, with a blog, portfolio, courses and a library of book
 reviews. It is built and tested like a product: every change passes automated quality gates
-before it reaches AWS.
+before it is published.
 
-- **Stack**: Astro 7 (static), TypeScript, plain CSS · AWS S3 + CloudFront (CDK) · GitHub Actions
+- **Stack**: Astro 7 (static), TypeScript, plain CSS · GitHub Pages · GitHub Actions
 - **Specs**: [`specs/001-sdet-portfolio-site/`](specs/001-sdet-portfolio-site/) (Spec Kit) and the
   project [constitution](.specify/memory/constitution.md)
 
@@ -21,7 +21,6 @@ Requires Node 24 (`nvm use`).
 | `npm run test:e2e` | G4 + G5: Playwright smoke, no-JS, print and axe accessibility tests |
 | `npm run test:lhci` | G6: Lighthouse ≥ 95 in every category |
 | `npm run verify` | All of the above, in order |
-| `npm --prefix infra test` | G7: CDK infrastructure assertions |
 
 ## Adding content
 
@@ -47,17 +46,9 @@ no skill bars or levels, confidential employers are described rather than named.
 Visual design is applied only in `src/styles/` (`global.css`, `print.css`). Components use
 stable class names and `data-testid` hooks; tests check structure and behaviour, not looks.
 
-## Deploying (one-time setup)
+## Publishing
 
-```bash
-cd infra && npm ci
-npx cdk bootstrap aws://<account>/us-east-1
-npx cdk deploy SiteStack -c budgetEmail=<you@domain>
-npx cdk deploy GithubOidcStack -c githubRepo=<owner>/<repo>
-# after registering a domain in Route 53:
-npx cdk deploy SiteStack -c domainName=<domain> -c budgetEmail=<you@domain>
-```
-
-Then set GitHub repository variables `AWS_ROLE_ARN`, `SITE_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`
-and `SITE_URL` from the stack outputs. Every push to `main` runs all gates, deploys, and runs a
-live smoke test.
+Hosted on GitHub Pages. One-time setup: the repository is named `<username>.github.io`
+(so the site is served from the domain root), and Settings → Pages → Source is set to
+**GitHub Actions**. Every push to `main` runs all gates, publishes, then runs a live smoke test.
+A custom domain can be added later in Settings → Pages.

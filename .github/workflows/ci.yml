@@ -1,9 +1,9 @@
-# Quality gates G1–G7 (specs/001-sdet-portfolio-site/contracts/hosting-and-gates.md).
+# Quality gates G1–G6 (specs/001-sdet-portfolio-site/contracts/hosting-and-gates.md).
 name: CI
 
 on:
   pull_request:
-  workflow_call: # deploy.yml runs these gates on main before deploying
+  workflow_call: # pages.yml runs these gates on main before deploying
 
 permissions:
   contents: read
@@ -46,20 +46,3 @@ jobs:
             .lighthouseci/
           retention-days: 14
 
-  infra:
-    name: Infrastructure gates
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: infra
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: infra/package-lock.json
-      - run: npm ci
-      - name: G7 – types and CDK assertions
-        run: npx tsc --noEmit && npm test

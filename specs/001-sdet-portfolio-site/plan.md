@@ -6,35 +6,34 @@
 
 A static, content-driven personal website whose home page is the owner's CV, plus Blog,
 Portfolio, Courses and Library sections. Built with Astro 7 (static output, typed content
-collections, zero JS by default), plain CSS, hosted on AWS S3 + CloudFront (+ Route 53/ACM once a
-domain exists) defined in AWS CDK, deployed from a public GitHub repository by GitHub Actions
-via OIDC. Every change passes automated quality gates (schema validation, content rules, link
-check, Playwright smoke + axe accessibility, Lighthouse budgets, CDK assertions) before deploy.
+collections, zero JS by default), plain CSS, hosted on GitHub Pages and published from the public
+GitHub repository by GitHub Actions. (Amended 2026-12-12: AWS hosting dropped.) Every change passes automated quality gates (schema validation, content rules, link
+check, Playwright smoke + axe accessibility, Lighthouse budgets) before deploy.
 See [research.md](./research.md).
 
 ## Technical Context
 
-**Language/Version**: TypeScript (Astro 7.5, Node 24 LTS); CDK app in TypeScript
+**Language/Version**: TypeScript (Astro 7.5, Node 24 LTS)
 
 **Primary Dependencies**: astro, @astrojs/mdx, @astrojs/rss, @astrojs/sitemap,
-@astrojs/check; aws-cdk-lib / aws-cdk (infra)
+@astrojs/check
 
 **Storage**: Content files in the repository (Markdown/MDX + YAML); built output in a private
-S3 bucket. No database.
+GitHub Pages. No database.
 
 **Testing**: Vitest (content rules, helpers), Playwright + @axe-core/playwright (smoke, a11y,
-no-JS, print), linkinator (links), Lighthouse CI (@lhci/cli), CDK assertions (infra)
+no-JS, print), linkinator (links), Lighthouse CI (@lhci/cli)
 
 **Target Platform**: Modern evergreen browsers (Chromium, WebKit, Firefox), desktop and mobile;
-served from CloudFront
+served by GitHub Pages
 
-**Project Type**: Static website + infrastructure-as-code
+**Project Type**: Static website
 
 **Performance Goals**: LCP < 1.5 s home / < 2.5 s all pages on 4G (SC-002); Lighthouse ≥ 95 in
 all categories (SC-003); JS per page ≤ 5 KB except lesson video facade
 
-**Constraints**: Works without JS; WCAG 2.2 AA; strict CSP; ≤ 5 USD/month AWS cost; no secrets
-in repo; no third-party cookies
+**Constraints**: Works without JS; WCAG 2.2 AA; strict CSP (meta tag); zero hosting cost; served
+from the domain root; no secrets in repo; no third-party cookies
 
 **Scale/Scope**: ~5 sections, ~12 page templates, tens to low hundreds of content items;
 personal-site traffic (< 10k visits/month)
@@ -52,7 +51,7 @@ personal-site traffic (< 10k visits/month)
 | V. The site is the proof | Gates G1–G9 in CI; deploy blocked on failure; site listed as a portfolio project | ✅ |
 | VI. Performance & accessibility | Static HTML, zero JS default, axe on every route, Lighthouse ≥ 95, no-JS tests | ✅ |
 | VII. Confidentiality & privacy | `confidential` flag on experience; obfuscated email; no analytics/cookies in v1; YouTube nocookie facade | ✅ |
-| Hosting constraints | AWS via CDK only; S3 + CloudFront serverless; budget alarm; security headers; OIDC | ✅ |
+| Hosting constraints (v2.0.0) | GitHub Pages via Actions; static only; HTTPS; meta CSP; root-path check in workflow | ✅ |
 | Workflow | Spec Kit flow; PR → CI; `main` auto-deploys after gates | ✅ |
 
 **Post-design re-check (after Phase 1)**: ✅ No violations. Data model, contracts and quickstart
@@ -138,35 +137,26 @@ specs/001-sdet-portfolio-site/
 ├── tests/
 │   ├── unit/                      # Vitest: content rules, lib helpers
 │   └── e2e/                       # Playwright: smoke, a11y, no-js, print, live smoke
-├── infra/
-│   ├── bin/app.ts
-│   ├── lib/site-stack.ts
-│   ├── lib/github-oidc-stack.ts
-│   ├── functions/url-rewrite.js   # CloudFront Function
-│   ├── test/*.test.ts
-│   ├── package.json
-│   └── cdk.json
 └── .github/workflows/
     ├── ci.yml
-    ├── deploy.yml
+    ├── pages.yml
     └── link-check.yml
 ```
 
-**Structure Decision**: Single Astro project at the repository root (the site is the product),
-with infrastructure isolated in `infra/` as its own CDK package so site and infra dependencies
-do not mix. Tests live in `tests/` split by gate type, matching
+**Structure Decision**: Single Astro project at the repository root (the site is the product).
+No infrastructure code: GitHub Pages hosts the built `dist/`. Tests live in `tests/` split by gate type, matching
 [contracts/hosting-and-gates.md](./contracts/hosting-and-gates.md).
 
 ## Delivery order (by user story priority)
 
 1. **Foundation**: repo, tooling, base layout, design tokens, CI skeleton.
-2. **US1 (P1) CV home page** + print view + contact → first deploy to `*.cloudfront.net`.
-3. **US6 (P2) publishing gates**: content rules, full CI, deploy pipeline via OIDC.
+2. **US1 (P1) CV home page** + print view + contact → first deploy to `<username>.github.io`.
+3. **US6 (P2) publishing gates**: content rules, full CI, GitHub Pages deploy.
 4. **US2 (P2) Blog** with topics and RSS.
 5. **US3 (P3) Portfolio** (including this site as a project).
 6. **US4 (P4) Courses and lessons** with YouTube facade.
 7. **US5 (P5) Library**.
-8. **Domain**: register domain, add ACM + Route 53, switch canonical URL.
+8. **Domain (optional)**: add a custom domain in the Pages settings.
 
 ## Complexity Tracking
 
