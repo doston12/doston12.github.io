@@ -4,8 +4,11 @@ import { expect, test } from '@playwright/test';
 test('print view hides site chrome and keeps the CV', async ({ page }) => {
   await page.goto('/');
   await page.emulateMedia({ media: 'print' });
-  for (const testId of ['site-header', 'site-footer', 'teasers']) {
+  for (const testId of ['site-header', 'site-footer']) {
     await expect(page.getByTestId(testId)).toBeHidden();
+  }
+  for (const id of ['blog', 'portfolio', 'courses', 'library']) {
+    await expect(page.locator(`#${id}`)).toBeHidden();
   }
   await expect(page.getByTestId('hero')).toBeVisible();
   await expect(page.locator('#experience')).toBeVisible();

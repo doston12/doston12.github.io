@@ -1,16 +1,12 @@
 ---
 import { getNavigation, getProfile } from '../lib/collections';
 const [nav, profile] = await Promise.all([getNavigation(), getProfile()]);
-const path = Astro.url.pathname;
-const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="site-header" data-testid="site-header">
   <a class="site-header__name" href="/">{profile.data.name}</a>
   <nav class="site-nav" aria-label="Main">
     <ul class="site-nav__list">
-      {nav.map((item) => (
-        <li><a class="site-nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
-      ))}
+      {nav.map((item) => <li><a class="site-nav__link" href={item.href}>{item.label}</a></li>)}
     </ul>
   </nav>
 </header>

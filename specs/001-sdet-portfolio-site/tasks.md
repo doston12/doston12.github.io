@@ -153,6 +153,16 @@ on page; no-JS shows link.
 
 ---
 
+## Phase 8b: One-page layout (amended 2026-12-12)
+
+- [x] T069 Move Blog, Portfolio, Courses and Library lists onto `src/pages/index.astro` as sections; remove `src/pages/{blog,portfolio,courses,library}/index.astro` and `src/components/Teasers.astro`
+- [x] T070 Menu links to `/#<section>` in `src/lib/collections.ts` (getNavigation) and `src/components/Header.astro`
+- [x] T071 Back links to the home section on item pages via `back` prop in `src/layouts/ArticleLayout.astro`; topic page back link
+- [x] T072 Print hides content sections in `src/styles/print.css`
+- [x] T073 Update e2e tests for one page (`tests/e2e/routes.ts`, `home.spec.ts`, `no-js.spec.ts`, `print.spec.ts`, `sections.spec.ts`) and Lighthouse URLs
+
+---
+
 ## Phase 9: Design, domain and polish
 
 - [ ] T062 [DESIGN] Apply owner's visual design: tokens, typography, layout in `src/styles/global.css`

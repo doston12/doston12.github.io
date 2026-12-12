@@ -11,7 +11,7 @@ const { course } = Astro.props;
 const { Content } = await render(course);
 const lessons = await getLessons(course.id);
 ---
-<ArticleLayout title={course.data.title} description={course.data.summary} type="website">
+<ArticleLayout back={{ href: '/#courses', label: 'All courses' }} title={course.data.title} description={course.data.summary} type="website">
   <p slot="meta" class="meta"><span class="course-level">{course.data.level}</span> · {lessons.length} lessons</p>
   <Content />
   <section slot="after" class="course-outline" aria-labelledby="outcomes-title">

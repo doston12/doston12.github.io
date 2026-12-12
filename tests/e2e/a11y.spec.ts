@@ -6,6 +6,7 @@ import { ALL_ROUTES } from './routes';
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`accessibility (${colorScheme})`, () => {
     test.use({ colorScheme });
+    test.describe.configure({ timeout: 60_000 }); // axe on the long one-page home is slow in WebKit
     for (const route of [...ALL_ROUTES, '/this-page-does-not-exist/']) {
       test(`${route} has no WCAG A/AA violations`, async ({ page }) => {
         await page.goto(route);

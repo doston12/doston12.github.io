@@ -11,7 +11,7 @@ const { book } = Astro.props;
 const { Content } = await render(book);
 const d = book.data;
 ---
-<ArticleLayout title={d.title} description={d.takeaway}>
+<ArticleLayout back={{ href: '/#library', label: 'Library' }} title={d.title} description={d.takeaway}>
   <div slot="meta">
     <p class="meta">{d.author} · finished <time datetime={d.finished.toISOString().slice(0, 10)}>{formatDate(d.finished)}</time></p>
     <p class="lead" data-testid="book-takeaway">{d.takeaway}</p>

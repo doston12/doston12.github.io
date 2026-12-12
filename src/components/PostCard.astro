@@ -7,7 +7,7 @@ const { post } = Astro.props;
 const topics = await Promise.all(post.data.topics.map((t) => getTopic(t.id)));
 ---
 <article class="card post-card" data-testid="post-card">
-  <h2 class="card__title"><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+  <h3 class="card__title"><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
   <p class="meta">
     <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{formatDate(post.data.pubDate)}</time>
     · {readingTime(post.body)} min read ·

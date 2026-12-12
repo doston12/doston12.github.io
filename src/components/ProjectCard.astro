@@ -5,7 +5,7 @@ const { project } = Astro.props;
 const d = project.data;
 ---
 <article class="card project-card" data-testid="project-card">
-  <h2 class="card__title"><a href={`/portfolio/${project.id}/`}>{d.name}</a></h2>
+  <h3 class="card__title"><a href={`/portfolio/${project.id}/`}>{d.name}</a></h3>
   <p class="card__text">{d.tagline}</p>
   <p class="meta">{d.technologies.join(', ')} · <span class:list={['status', `status--${d.status}`]}>{d.status}</span></p>
 </article>

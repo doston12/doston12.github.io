@@ -5,11 +5,15 @@ import ExperienceTimeline from '../components/ExperienceTimeline.astro';
 import SkillGroups from '../components/SkillGroups.astro';
 import CertificationList from '../components/CertificationList.astro';
 import EducationList from '../components/EducationList.astro';
-import Teasers from '../components/Teasers.astro';
-import { getCertifications, getEducation, getExperience, getProfile, getSkillGroups } from '../lib/collections';
+import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CourseCard from '../components/CourseCard.astro';
+import BookCard from '../components/BookCard.astro';
+import { getBooks, getCertifications, getCourses, getEducation, getExperience, getPosts, getProfile, getProjects, getSkillGroups } from '../lib/collections';
 
-const [profile, experience, skills, certifications, education] = await Promise.all([
+const [profile, experience, skills, certifications, education, posts, projects, courses, books] = await Promise.all([
   getProfile(), getExperience(), getSkillGroups(), getCertifications(), getEducation(),
+  getPosts(), getProjects(), getCourses(), getBooks(),
 ]);
 const p = profile.data;
 const availabilityText = p.availability.note ?? { available: 'Available for contracts', limited: 'Limited availability', unavailable: 'Not currently available' }[p.availability.status];
@@ -56,5 +60,32 @@ const availabilityText = p.availability.note ?? { available: 'Available for cont
     <EducationList items={education} />
   </section>
 
-  <Teasers />
+  {posts.length > 0 && (
+    <section class="site-section" id="blog" aria-labelledby="blog-title">
+      <h2 id="blog-title" class="section-title">Blog</h2>
+      <ul class="card-list">{posts.map((post) => <li><PostCard post={post} /></li>)}</ul>
+      <p class="section-more"><a href="/rss.xml">RSS feed</a></p>
+    </section>
+  )}
+
+  {projects.length > 0 && (
+    <section class="site-section" id="portfolio" aria-labelledby="portfolio-title">
+      <h2 id="portfolio-title" class="section-title">Portfolio</h2>
+      <ul class="card-list">{projects.map((project) => <li><ProjectCard project={project} /></li>)}</ul>
+    </section>
+  )}
+
+  {courses.length > 0 && (
+    <section class="site-section" id="courses" aria-labelledby="courses-title">
+      <h2 id="courses-title" class="section-title">Courses</h2>
+      <ul class="card-list">{courses.map((course) => <li><CourseCard course={course} /></li>)}</ul>
+    </section>
+  )}
+
+  {books.length > 0 && (
+    <section class="site-section" id="library" aria-labelledby="library-title">
+      <h2 id="library-title" class="section-title">Library</h2>
+      <ul class="card-list">{books.map((book) => <li><BookCard book={book} /></li>)}</ul>
+    </section>
+  )}
 </BaseLayout>

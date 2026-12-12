@@ -14,8 +14,10 @@ export async function getStaticPaths() {
 const { topic, posts } = Astro.props;
 ---
 <BaseLayout title={`${topic.data.name} · Blog`} description={topic.data.description}>
+  <p class="article__back"><a href="/#blog" data-testid="back-link">← All posts</a></p>
   <h1>Blog: {topic.data.name}</h1>
   <p class="meta">{topic.data.description}</p>
   <TopicFilter current={topic.id} />
+  <h2 class="visually-hidden">Posts</h2>
   <ul class="card-list">{posts.map((post) => <li><PostCard post={post} /></li>)}</ul>
 </BaseLayout>

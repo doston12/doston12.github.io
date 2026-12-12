@@ -49,9 +49,9 @@ pre { padding: var(--space); overflow-x: auto; border-radius: 4px; background: v
 
 .contact-links { display: flex; flex-wrap: wrap; gap: var(--space); list-style: none; padding: 0; }
 .hero__headline { font-size: 1.25rem; margin-top: 0; }
-.hero__availability, .experience__meta, .certs__meta, .education__meta, .teasers__meta, .meta { color: var(--color-muted); }
-.cv-section { margin-top: calc(var(--space) * 2.5); }
-.experience, .certs, .education, .services__list, .teasers__list, .card-list { list-style: none; padding: 0; }
+.hero__availability, .experience__meta, .certs__meta, .education__meta, .meta { color: var(--color-muted); }
+.cv-section, .site-section { margin-top: calc(var(--space) * 2.5); scroll-margin-top: var(--space); }
+.experience, .certs, .education, .services__list, .card-list { list-style: none; padding: 0; }
 .experience__item, .card-list > li { margin-bottom: calc(var(--space) * 1.5); }
 .experience__role, .experience__org { margin: 0; }
 .skills__group { margin-bottom: .5rem; }

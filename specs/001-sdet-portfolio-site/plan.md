@@ -121,18 +121,14 @@ specs/001-sdet-portfolio-site/
 │   │   ├── global.css
 │   │   └── print.css
 │   └── pages/
-│       ├── index.astro
+│       ├── index.astro            # one page: CV + Blog/Portfolio/Courses/Library sections
 │       ├── 404.astro
 │       ├── rss.xml.ts
-│       ├── blog/index.astro
 │       ├── blog/[slug].astro
 │       ├── blog/topics/[topic].astro
-│       ├── portfolio/index.astro
 │       ├── portfolio/[slug].astro
-│       ├── courses/index.astro
 │       ├── courses/[course]/index.astro
 │       ├── courses/[course]/[lesson].astro
-│       ├── library/index.astro
 │       └── library/[slug].astro
 ├── tests/
 │   ├── unit/                      # Vitest: content rules, lib helpers
@@ -146,6 +142,11 @@ specs/001-sdet-portfolio-site/
 **Structure Decision**: Single Astro project at the repository root (the site is the product).
 No infrastructure code: GitHub Pages hosts the built `dist/`. Tests live in `tests/` split by gate type, matching
 [contracts/hosting-and-gates.md](./contracts/hosting-and-gates.md).
+
+## Layout (amended 2026-12-12)
+
+Single page: the home page holds the CV and the content sections; the menu links to `/#<section>`.
+Item pages keep their own URLs and link back to their section. See contracts/routes.md.
 
 ## Delivery order (by user story priority)
 

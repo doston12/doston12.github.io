@@ -1,5 +1,6 @@
-/** US1: the home page is the CV. */
+/** US1: the home page is the CV, followed by the content sections (one-page layout). */
 import { expect, test } from '@playwright/test';
+import { CONTENT_SECTIONS, CV_SECTIONS } from './routes';
 
 test.describe('home = CV', () => {
   test.beforeEach(async ({ page }) => page.goto('/'));
@@ -12,9 +13,20 @@ test.describe('home = CV', () => {
     }
   });
 
-  test('has CV sections in order', async ({ page }) => {
+  test('has CV sections then content sections, in order', async ({ page }) => {
     const ids = await page.locator('main section[id]').evaluateAll((els) => els.map((e) => e.id));
-    expect(ids).toEqual(['services', 'experience', 'skills', 'certifications', 'education']);
+    expect(ids).toEqual([...CV_SECTIONS, ...CONTENT_SECTIONS]);
+  });
+
+  test('menu items jump to their section on the same page', async ({ page }) => {
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    for (const id of CONTENT_SECTIONS) {
+      const link = nav.getByRole('link', { name: new RegExp(`^${id}$`, 'i') });
+      await expect(link).toHaveAttribute('href', `/#${id}`);
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`/#${id}$`));
+      await expect(page.locator(`#${id}`)).toBeInViewport();
+    }
   });
 
   test('experience is newest first and each entry has role, period and outcomes', async ({ page }) => {
@@ -29,7 +41,7 @@ test.describe('home = CV', () => {
   });
 
   test('no skill bars, percentages or ratings anywhere on the CV', async ({ page }) => {
-    const text = await page.locator('main').innerText();
+    const text = (await Promise.all(CV_SECTIONS.map((id) => page.locator(`#${id}`).innerText()))).join('\n');
     expect(text).not.toMatch(/\d+\s?%/);
     await expect(page.locator('progress, meter, [role="progressbar"]')).toHaveCount(0);
   });
@@ -57,9 +69,8 @@ test.describe('home = CV', () => {
 
   test('navigation shows all sections with content', async ({ page }) => {
     const nav = page.getByRole('navigation', { name: 'Main' });
-    for (const name of ['Home', 'Blog', 'Portfolio', 'Courses', 'Library']) {
+    for (const name of ['CV', 'Blog', 'Portfolio', 'Courses', 'Library']) {
       await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
     }
-    await expect(nav.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('aria-current', 'page');
   });
 });

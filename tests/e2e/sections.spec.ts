@@ -22,22 +22,41 @@ test.describe('every page', () => {
   });
 });
 
+test.describe('item pages link back to their home section', () => {
+  for (const [route, section] of [[ROUTES.post, 'blog'], [ROUTES.project, 'portfolio'], [ROUTES.course, 'courses'], [ROUTES.book, 'library'], [ROUTES.topic, 'blog']] as const) {
+    test(`${route} → /#${section}`, async ({ page }) => {
+      await page.goto(route);
+      await expect(page.getByTestId('back-link')).toHaveAttribute('href', `/#${section}`);
+    });
+  }
+});
+
 test.describe('blog (US2)', () => {
-  test('lists posts newest first and hides drafts', async ({ page }) => {
-    await page.goto(ROUTES.blog);
-    const dates = await page.getByTestId('post-card').locator('time').evaluateAll((els) => els.map((e) => e.getAttribute('datetime') ?? ''));
+  test('home lists posts newest first and hides drafts', async ({ page }) => {
+    await page.goto('/');
+    const blog = page.locator('#blog');
+    const dates = await blog.getByTestId('post-card').locator('time').evaluateAll((els) => els.map((e) => e.getAttribute('datetime') ?? ''));
     expect(dates.length).toBeGreaterThanOrEqual(2);
     expect([...dates].sort().reverse()).toEqual(dates);
     await expect(page.getByText('Exploratory testing charters')).toHaveCount(0);
     expect((await page.request.get('/blog/draft-exploratory-charters/')).status()).toBe(404);
   });
 
-  test('topic filter only shows posts in that topic', async ({ page }) => {
-    await page.goto(ROUTES.blog);
-    await page.getByTestId('topic-filter').getByRole('link', { name: 'Full-stack QA' }).click();
-    await expect(page).toHaveURL(/\/blog\/topics\/fullstack-qa\/$/);
-    for (const card of await page.getByTestId('post-card').all()) {
-      await expect(card.getByRole('link', { name: 'Full-stack QA' })).toBeVisible();
+  test('a post opens on its own page', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#blog').getByRole('link', { name: 'Testing an LLM feature' }).click();
+    await expect(page).toHaveURL(/\/blog\/testing-llm-features\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Testing an LLM feature');
+  });
+
+  test('topic page only shows posts in that topic', async ({ page }) => {
+    await page.goto(ROUTES.post);
+    await page.getByTestId('post-meta').getByRole('link', { name: 'SDET' }).click();
+    await expect(page).toHaveURL(/\/blog\/topics\/sdet\/$/);
+    const cards = page.getByTestId('post-card');
+    await expect(cards).not.toHaveCount(0);
+    for (const card of await cards.all()) {
+      await expect(card.getByRole('link', { name: 'SDET' })).toBeVisible();
     }
   });
 
@@ -64,8 +83,11 @@ test.describe('blog (US2)', () => {
 });
 
 test.describe('portfolio (US3)', () => {
-  test('project page explains what, why, how and links out', async ({ page }) => {
-    await page.goto(ROUTES.project);
+  test('home lists projects; project page explains what, why, how and links out', async ({ page }) => {
+    await page.goto('/');
+    const cards = page.locator('#portfolio').getByTestId('project-card');
+    await expect(cards).toHaveCount(2);
+    await cards.first().getByRole('link').click();
     for (const name of ['Overview', 'Problem', 'How to use']) {
       await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
     }
@@ -74,8 +96,10 @@ test.describe('portfolio (US3)', () => {
 });
 
 test.describe('courses (US4)', () => {
-  test('outline lists lessons in order and lessons link prev/next', async ({ page }) => {
-    await page.goto(ROUTES.course);
+  test('home lists the course; outline lists lessons in order; lessons link prev/next', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#courses').getByTestId('course-card').getByRole('link').click();
+    await expect(page).toHaveURL(/\/courses\/practical-api-testing-python\/$/);
     await expect(page.getByTestId('course-outcomes').locator('li')).not.toHaveCount(0);
     const lessons = page.getByTestId('course-lessons').getByRole('link');
     await expect(lessons).toHaveCount(3);
@@ -100,12 +124,13 @@ test.describe('courses (US4)', () => {
 });
 
 test.describe('library (US5)', () => {
-  test('books are newest finished first, with placeholder covers', async ({ page }) => {
-    await page.goto(ROUTES.library);
-    const dates = await page.getByTestId('book-card').locator('time').evaluateAll((els) => els.map((e) => e.getAttribute('datetime') ?? ''));
+  test('home lists books newest finished first, with placeholder covers', async ({ page }) => {
+    await page.goto('/');
+    const library = page.locator('#library');
+    const dates = await library.getByTestId('book-card').locator('time').evaluateAll((els) => els.map((e) => e.getAttribute('datetime') ?? ''));
     expect(dates.length).toBeGreaterThanOrEqual(3);
     expect([...dates].sort().reverse()).toEqual(dates);
-    await expect(page.getByTestId('cover-placeholder').first()).toBeVisible();
+    await expect(library.getByTestId('cover-placeholder').first()).toBeVisible();
   });
 
   test('review page shows takeaway and review', async ({ page }) => {

@@ -64,14 +64,14 @@ export async function getTopic(id: string) {
 
 export { lessonSlug };
 
-/** Top-level navigation; sections with no published content are hidden (FR-001). */
+/** One-page navigation: anchors into the home page; empty sections are hidden (FR-001). */
 export async function getNavigation() {
   const [posts, projects, courses, books] = await Promise.all([getPosts(), getProjects(), getCourses(), getBooks()]);
   return [
-    { href: '/', label: 'Home', show: true },
-    { href: '/blog/', label: 'Blog', show: posts.length > 0 },
-    { href: '/portfolio/', label: 'Portfolio', show: projects.length > 0 },
-    { href: '/courses/', label: 'Courses', show: courses.length > 0 },
-    { href: '/library/', label: 'Library', show: books.length > 0 },
+    { href: '/', label: 'CV', show: true },
+    { href: '/#blog', label: 'Blog', show: posts.length > 0 },
+    { href: '/#portfolio', label: 'Portfolio', show: projects.length > 0 },
+    { href: '/#courses', label: 'Courses', show: courses.length > 0 },
+    { href: '/#library', label: 'Library', show: books.length > 0 },
   ].filter((item) => item.show);
 }

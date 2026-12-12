@@ -1,7 +1,7 @@
 # Personal website: SDET / AI QA Engineer
 
-A personal site whose home page is a CV, with a blog, portfolio, courses and a library of book
-reviews. It is built and tested like a product: every change passes automated quality gates
+A one-page personal site: the home page is a CV followed by Blog, Portfolio, Courses and Library
+sections; each post, project, course and book review opens on its own page. It is built and tested like a product: every change passes automated quality gates
 before it is published.
 
 - **Stack**: Astro 7 (static), TypeScript, plain CSS · GitHub Pages · GitHub Actions

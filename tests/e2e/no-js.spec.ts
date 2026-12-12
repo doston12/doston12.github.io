@@ -10,12 +10,16 @@ test('home renders and shows the human-readable email fallback', async ({ page }
   await expect(page.getByTestId('hero').getByTestId('email-link')).toContainText('[at]');
 });
 
-test('every section is reachable through the navigation', async ({ page }) => {
+test('menu jumps to each section and item pages open without JS', async ({ page }) => {
   await page.goto(ROUTES.home);
   for (const name of ['Blog', 'Portfolio', 'Courses', 'Library']) {
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true }).click();
-    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name })).toBeInViewport();
   }
+  await page.locator('#blog').getByRole('link').first().click();
+  await expect(page.getByTestId('article')).toBeVisible();
+  await page.getByTestId('back-link').click();
+  await expect(page).toHaveURL(/\/#blog$/);
 });
 
 test('video lesson falls back to a plain YouTube link', async ({ page }) => {

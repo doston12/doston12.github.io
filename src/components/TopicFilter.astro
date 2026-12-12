@@ -7,7 +7,7 @@ const used = topics.filter((t) => posts.some((p) => p.data.topics.some((r) => r.
 ---
 <nav class="topic-filter" aria-label="Topics" data-testid="topic-filter">
   <ul class="tags">
-    <li><a href="/blog/" aria-current={!current ? 'page' : undefined}>All</a></li>
+    <li><a href="/#blog">All</a></li>
     {used.map((t) => <li><a href={`/blog/topics/${t.id}/`} aria-current={current === t.id ? 'page' : undefined}>{t.data.name}</a></li>)}
   </ul>
 </nav>

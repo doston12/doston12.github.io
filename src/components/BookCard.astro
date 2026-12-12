@@ -11,7 +11,7 @@ const d = book.data;
     ? <Image class="book-cover" src={d.cover} alt="" width={120} />
     : <div class="book-cover book-cover--placeholder" aria-hidden="true" data-testid="cover-placeholder"><span>{d.title}</span><span>{d.author}</span></div>}
   <div class="book-card__body">
-    <h2 class="card__title"><a href={`/library/${book.id}/`}>{d.title}</a></h2>
+    <h3 class="card__title"><a href={`/library/${book.id}/`}>{d.title}</a></h3>
     <p class="meta">{d.author} · finished <time datetime={d.finished.toISOString().slice(0, 10)}>{formatDate(d.finished)}</time></p>
     <p class="card__text">{d.takeaway}</p>
   </div>

@@ -8,13 +8,16 @@ interface Props {
   image?: string;
   headings?: MarkdownHeading[];
   type?: 'website' | 'article';
+  /** Link back to the home-page section this page belongs to. */
+  back?: { href: string; label: string };
 }
-const { title, description, image, headings = [], type = 'article' } = Astro.props;
+const { title, description, image, headings = [], type = 'article', back } = Astro.props;
 const toc = headings.filter((h) => h.depth === 2);
 ---
 <BaseLayout title={title} description={description} image={image} type={type}>
   <article class="article" data-testid="article">
     <header class="article__header">
+      {back && <p class="article__back"><a href={back.href} data-testid="back-link">← {back.label}</a></p>}
       <slot name="before-title" />
       <h1 class="article__title">{title}</h1>
       <slot name="meta" />
