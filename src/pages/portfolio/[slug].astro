@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getProjects } from '../../lib/collections';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+const d = project.data;
+const links = [
+  d.links.repo && { href: d.links.repo, label: 'Source code' },
+  d.links.docs && { href: d.links.docs, label: 'Documentation' },
+  d.links.demo && { href: d.links.demo, label: 'Live demo' },
+].filter(Boolean) as { href: string; label: string }[];
+---
+<ArticleLayout title={d.name} description={d.tagline} headings={headings} type="website">
+  <div slot="meta">
+    <p class="lead">{d.tagline}</p>
+    <dl class="project-facts" data-testid="project-facts">
+      <dt>Role</dt><dd>{d.role}</dd>
+      <dt>Status</dt><dd>{d.status}</dd>
+      <dt>Technologies</dt><dd>{d.technologies.join(', ')}</dd>
+    </dl>
+    <ul class="project-links" data-testid="project-links">
+      {links.map((l) => <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}
+    </ul>
+  </div>
+  <Content />
+</ArticleLayout>

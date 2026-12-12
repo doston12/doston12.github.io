@@ -1,0 +1,12 @@
+role: Senior SDET
+organisation: Security software company (zero-trust platform)
+confidential: true
+location: Remote
+start: 2022-01
+end: present
+engagement: employee
+outcomes:
+  - Built and maintain the Python API test framework used by the whole team (pytest, parallel runs).
+  - Designed risk-based test plans for licensing, RBAC and update flows.
+  - Introduced AI-assisted test design and review workflows for the QA team.
+technologies: [Python, pytest, Playwright, GitLab CI, Proxmox, Jira/Xray]

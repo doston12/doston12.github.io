@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import SkillGroups from '../components/SkillGroups.astro';
+import CertificationList from '../components/CertificationList.astro';
+import EducationList from '../components/EducationList.astro';
+import Teasers from '../components/Teasers.astro';
+import { getCertifications, getEducation, getExperience, getProfile, getSkillGroups } from '../lib/collections';
+
+const [profile, experience, skills, certifications, education] = await Promise.all([
+  getProfile(), getExperience(), getSkillGroups(), getCertifications(), getEducation(),
+]);
+const p = profile.data;
+const availabilityText = p.availability.note ?? { available: 'Available for contracts', limited: 'Limited availability', unavailable: 'Not currently available' }[p.availability.status];
+---
+<BaseLayout title={`${p.name} · ${p.headline}`} description={p.summary}>
+  <section class="hero" aria-labelledby="hero-name" data-testid="hero">
+    <h1 id="hero-name" class="hero__name">{p.name}</h1>
+    <p class="hero__headline">{p.headline}</p>
+    <p class="hero__summary">{p.summary}</p>
+    <p class:list={['hero__availability', `hero__availability--${p.availability.status}`]} data-testid="availability">
+      {availabilityText} · {p.location}{p.timezone && ` · ${p.timezone}`}
+    </p>
+    <ContactLinks variant="hero" showPrint />
+  </section>
+
+  {p.services.length > 0 && (
+    <section class="cv-section services" id="services" aria-labelledby="services-title">
+      <h2 id="services-title" class="section-title">How I can help</h2>
+      <ul class="services__list">
+        {p.services.map((s) => <li class="services__item"><strong class="services__title">{s.title}</strong> <span class="services__text">{s.description}</span></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section class="cv-section" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title" class="section-title">Experience</h2>
+    <ExperienceTimeline items={experience} />
+  </section>
+
+  <section class="cv-section" id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="section-title">Skills</h2>
+    <SkillGroups groups={skills} />
+  </section>
+
+  {certifications.length > 0 && (
+    <section class="cv-section" id="certifications" aria-labelledby="certifications-title">
+      <h2 id="certifications-title" class="section-title">Certifications</h2>
+      <CertificationList items={certifications} />
+    </section>
+  )}
+
+  <section class="cv-section" id="education" aria-labelledby="education-title">
+    <h2 id="education-title" class="section-title">Education</h2>
+    <EducationList items={education} />
+  </section>
+
+  <Teasers />
+</BaseLayout>

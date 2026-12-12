@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getLessons } from '../lib/collections';
+import { readingTime } from '../lib/content';
+interface Props { course: CollectionEntry<'courses'> }
+const { course } = Astro.props;
+const lessons = await getLessons(course.id);
+const minutes = lessons.reduce((sum, l) => sum + (l.data.minutes ?? readingTime(l.body)), 0);
+---
+<article class="card course-card" data-testid="course-card">
+  <h2 class="card__title"><a href={`/courses/${course.id}/`}>{course.data.title}</a></h2>
+  <p class="card__text">{course.data.summary}</p>
+  <p class="meta"><span class="course-level">{course.data.level}</span> · {lessons.length} lessons · about {minutes} min</p>
+</article>

@@ -1,0 +1,22 @@
+# PLACEHOLDER content (matches design/BRIEF.md). Replace with your real details.
+name: Sam Carter
+headline: SDET · AI QA Engineer
+summary: >-
+  I help product teams ship software they can trust. I design test strategies, build
+  automation frameworks that developers actually run, and test AI features where the output is
+  never the same twice. Available for contract work, remote.
+availability:
+  status: available
+  note: Available for contracts from February 2027
+location: Remote
+timezone: UTC+5
+email: sam@example.com
+linkedin: https://www.linkedin.com/in/samcarter/
+github: https://github.com/samcarter
+services:
+  - title: Test automation from zero
+    description: API and UI frameworks in Python or TypeScript, wired into CI.
+  - title: Testing AI features
+    description: Evaluation sets, LLM-as-judge checks, regression suites for prompts and agents.
+  - title: QA strategy for a release
+    description: Risk-based test plans, exploratory sessions, clear go/no-go reporting.

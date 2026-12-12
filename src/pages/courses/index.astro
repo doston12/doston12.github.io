@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import { getCourses } from '../../lib/collections';
+const courses = await getCourses();
+---
+<BaseLayout title="Courses" description="Free, practical courses on test automation and QA.">
+  <h1>Courses</h1>
+  <ul class="card-list">{courses.map((course) => <li><CourseCard course={course} /></li>)}</ul>
+</BaseLayout>

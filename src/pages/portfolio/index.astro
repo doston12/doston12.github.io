@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/collections';
+const projects = await getProjects();
+---
+<BaseLayout title="Portfolio" description="Test frameworks, tools and projects: what each one does and how to use it.">
+  <h1>Portfolio</h1>
+  <ul class="card-list">{projects.map((project) => <li><ProjectCard project={project} /></li>)}</ul>
+</BaseLayout>

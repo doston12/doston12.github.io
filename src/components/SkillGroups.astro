@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { groups: CollectionEntry<'skills'>[] }
+const { groups } = Astro.props;
+---
+<dl class="skills">
+  {groups.map(({ data }) => (
+    <div class="skills__group" data-testid="skill-group">
+      <dt class="skills__area">{data.area}</dt>
+      <dd class="skills__list">{data.skills.join(', ')}</dd>
+    </div>
+  ))}
+</dl>

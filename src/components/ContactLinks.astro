@@ -1,0 +1,33 @@
+---
+/** Email (obfuscated, FR-012) + LinkedIn (+ GitHub). No contact form (FR-011). */
+import { encodeEmail } from '../lib/content';
+import { getProfile } from '../lib/collections';
+interface Props { variant?: 'hero' | 'footer'; showPrint?: boolean }
+const { variant = 'hero', showPrint = false } = Astro.props;
+const { data } = await getProfile();
+const [user, domain] = data.email.split('@');
+---
+<ul class:list={['contact-links', `contact-links--${variant}`]} data-testid={`contact-${variant}`}>
+  <li class="contact-links__item">
+    <a class="contact-links__email" href="#contact" data-email={encodeEmail(data.email)} data-testid="email-link">
+      <span class="contact-links__email-text">{user} [at] {domain}</span>
+    </a>
+    <button type="button" class="contact-links__copy" data-copy-email hidden>Copy email</button>
+  </li>
+  <li class="contact-links__item">
+    <a href={data.linkedin} target="_blank" rel="noopener noreferrer" data-testid="linkedin-link">LinkedIn</a>
+  </li>
+  {data.github && (
+    <li class="contact-links__item">
+      <a href={data.github} target="_blank" rel="noopener noreferrer" data-testid="github-link">GitHub</a>
+    </li>
+  )}
+  {showPrint && (
+    <li class="contact-links__item contact-links__print">
+      <button type="button" data-print hidden>Print / save as PDF</button>
+    </li>
+  )}
+</ul>
+<script>
+  import '../scripts/contact';
+</script>

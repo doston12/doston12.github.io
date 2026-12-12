@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import TopicFilter from '../../components/TopicFilter.astro';
+import { getPosts } from '../../lib/collections';
+const posts = await getPosts();
+---
+<BaseLayout title="Blog" description="Articles on full-stack QA, SDET work and AI in testing.">
+  <h1>Blog</h1>
+  <TopicFilter />
+  <ul class="card-list">{posts.map((post) => <li><PostCard post={post} /></li>)}</ul>
+</BaseLayout>

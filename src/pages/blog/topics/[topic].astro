@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import TopicFilter from '../../../components/TopicFilter.astro';
+import { getPosts, getTopics } from '../../../lib/collections';
+
+export async function getStaticPaths() {
+  const [topics, posts] = await Promise.all([getTopics(), getPosts()]);
+  return topics
+    .map((topic) => ({ topic, posts: posts.filter((p) => p.data.topics.some((r) => r.id === topic.id)) }))
+    .filter(({ posts }) => posts.length > 0)
+    .map(({ topic, posts }) => ({ params: { topic: topic.id }, props: { topic, posts } }));
+}
+const { topic, posts } = Astro.props;
+---
+<BaseLayout title={`${topic.data.name} · Blog`} description={topic.data.description}>
+  <h1>Blog: {topic.data.name}</h1>
+  <p class="meta">{topic.data.description}</p>
+  <TopicFilter current={topic.id} />
+  <ul class="card-list">{posts.map((post) => <li><PostCard post={post} /></li>)}</ul>
+</BaseLayout>
