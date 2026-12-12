@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design directions — Round 1</title>
+<style>
+  :root { --bg:#f4f4f2; --ink:#1a1a1a; --muted:#666; --line:#ddd; --card:#fff; --accent:#1a1a1a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141414; --ink:#eee; --muted:#999; --line:#333; --card:#1d1d1d; --accent:#eee; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:28px 32px 8px; display:flex; flex-wrap:wrap; gap:16px; align-items:end; justify-content:space-between; }
+  h1 { margin:0; font-size:22px; letter-spacing:-.01em; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+  .controls { display:flex; gap:6px; }
+  .controls button { font:inherit; font-size:13px; padding:6px 12px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:6px; cursor:pointer; }
+  .controls button[aria-pressed="true"] { background:var(--accent); color:var(--bg); border-color:var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap:24px; padding:24px 32px 48px; }
+  figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .frame { position:relative; height:520px; overflow:hidden; background:#fff; }
+  .frame iframe { border:0; transform-origin:0 0; pointer-events:none; }
+  figcaption { padding:14px 16px; display:flex; justify-content:space-between; gap:12px; align-items:baseline; border-top:1px solid var(--line); }
+  figcaption b { font-size:15px; }
+  figcaption span { color:var(--muted); font-size:13px; display:block; }
+  figcaption a { color:var(--ink); font-size:13px; white-space:nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Round 1 — six directions for the CV home page</h1>
+    <p>Same sample content in each. Open one to scroll it, try the theme toggle, and resize the window.</p>
+  </div>
+  <div class="controls" role="group" aria-label="Preview width">
+    <button data-w="1440" aria-pressed="true">Desktop</button>
+    <button data-w="390" aria-pressed="false">Mobile</button>
+  </div>
+</header>
+<main class="grid" id="grid"></main>
+<script>
+const D=[["a-editorial.html","A — Editorial","Typeset printed CV, serif, warm paper, single column"],
+["b-swiss.html","B — Swiss Grid","Strict grid, big sans name, numbered sections, one red accent"],
+["c-docs.html","C — Docs","Developer-docs clarity, sticky table of contents, calm blue"],
+["d-sidebar.html","D — Sidebar profile","Fixed identity panel left, timeline scrolls right, teal on stone"],
+["e-testreport.html","E — Test report","Monospace test-run report, dark first, restrained"],
+["f-consultant.html","F — Consultant","Client-first: services and engagement types lead, calm navy"]];
+const g=document.getElementById('grid');let W=1440;
+g.innerHTML=D.map(([f,n,s])=>`<figure><div class="frame"><iframe src="${f}" loading="lazy" title="${n}"></iframe></div><figcaption><div><b>${n}</b><span>${s}</span></div><a href="${f}">Open full page →</a></figcaption></figure>`).join('');
+function fit(){document.querySelectorAll('.frame').forEach(fr=>{const i=fr.querySelector('iframe');const s=Math.min(1,fr.clientWidth/W);i.style.width=W+'px';i.style.height=(520/s)+'px';i.style.transform=`scale(${s})`;if(W<600){i.style.marginLeft=((fr.clientWidth-W*s)/2)+'px'}else i.style.marginLeft=0;});}
+document.querySelectorAll('.controls button').forEach(b=>b.onclick=()=>{W=+b.dataset.w;document.querySelectorAll('.controls button').forEach(x=>x.setAttribute('aria-pressed',x===b));fit();});
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
