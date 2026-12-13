@@ -1,90 +1,111 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactLinks from '../components/ContactLinks.astro';
+import Hero from '../components/Hero.astro';
+import ToolBelt from '../components/ToolBelt.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CarouselNav from '../components/CarouselNav.astro';
 import SkillGroups from '../components/SkillGroups.astro';
 import CertificationList from '../components/CertificationList.astro';
 import EducationList from '../components/EducationList.astro';
+import Icon from '../components/Icon.astro';
 import PostCard from '../components/PostCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import CourseCard from '../components/CourseCard.astro';
 import BookCard from '../components/BookCard.astro';
-import { getBooks, getCertifications, getCourses, getEducation, getExperience, getPosts, getProfile, getProjects, getSkillGroups } from '../lib/collections';
+import {
+  getArticles, getBooks, getCertifications, getCourses, getEducation, getExperience, getPosts, getProfile, getProjects, getSkillGroups,
+} from '../lib/collections';
 
-const [profile, experience, skills, certifications, education, posts, projects, courses, books] = await Promise.all([
+const [profile, experience, skills, certifications, education, posts, projects, courses, books, articles] = await Promise.all([
   getProfile(), getExperience(), getSkillGroups(), getCertifications(), getEducation(),
-  getPosts(), getProjects(), getCourses(), getBooks(),
+  getPosts(), getProjects(), getCourses(), getBooks(), getArticles(),
 ]);
 const p = profile.data;
-const availabilityText = p.availability.note ?? { available: 'Available for contracts', limited: 'Limited availability', unavailable: 'Not currently available' }[p.availability.status];
+let n = 0;
+const next = () => ++n;
 ---
-<BaseLayout title={`${p.name} · ${p.headline}`} description={p.summary}>
-  <section class="hero" aria-labelledby="hero-name" data-testid="hero">
-    <h1 id="hero-name" class="hero__name">{p.name}</h1>
-    <p class="hero__headline">{p.headline}</p>
-    <p class="hero__summary">{p.summary}</p>
-    <p class:list={['hero__availability', `hero__availability--${p.availability.status}`]} data-testid="availability">
-      {availabilityText} · {p.location}{p.timezone && ` · ${p.timezone}`}
-    </p>
-    <ContactLinks variant="hero" showPrint />
-  </section>
+<BaseLayout title={`${p.name} · ${p.headline.replace(/\.$/, '')}`} description={p.summary} isHome>
+  <Hero />
+  <ToolBelt />
 
-  {p.services.length > 0 && (
-    <section class="cv-section services" id="services" aria-labelledby="services-title">
-      <h2 id="services-title" class="section-title">How I can help</h2>
-      <ul class="services__list">
-        {p.services.map((s) => <li class="services__item"><strong class="services__title">{s.title}</strong> <span class="services__text">{s.description}</span></li>)}
-      </ul>
-    </section>
-  )}
-
-  <section class="cv-section" id="experience" aria-labelledby="experience-title">
-    <h2 id="experience-title" class="section-title">Experience</h2>
+  <section class="sec" id="experience" aria-labelledby="experience-title">
+    <SectionHeader n={next()} id="experience-title" top="Where I've" dim="worked" note="Reverse chronological." />
     <ExperienceTimeline items={experience} />
   </section>
 
-  <section class="cv-section" id="skills" aria-labelledby="skills-title">
-    <h2 id="skills-title" class="section-title">Skills</h2>
-    <SkillGroups groups={skills} />
-  </section>
-
-  {certifications.length > 0 && (
-    <section class="cv-section" id="certifications" aria-labelledby="certifications-title">
-      <h2 id="certifications-title" class="section-title">Certifications</h2>
-      <CertificationList items={certifications} />
+  {projects.length > 0 && (
+    <section class="sec" id="portfolio" aria-labelledby="portfolio-title">
+      <SectionHeader
+        n={next()} id="portfolio-title" top="Featured" dim="projects" note="Selected public repositories from my GitHub."
+        link={p.github ? { href: `${p.github}?tab=repositories`, label: 'All projects on GitHub' } : undefined}
+      />
+      <div class="projects" id="projTrack" tabindex="0" role="region" aria-label="Featured projects, scroll sideways for more">
+        {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
+      </div>
+      <CarouselNav track="projTrack" item="project" />
     </section>
   )}
 
-  <section class="cv-section" id="education" aria-labelledby="education-title">
-    <h2 id="education-title" class="section-title">Education</h2>
+  {p.services.length > 0 && (
+    <section class="sec" id="services" aria-labelledby="services-title">
+      <SectionHeader n={next()} id="services-title" top="What" dim="I do" note={p.servicesNote} />
+      <div class="tiles">
+        {p.services.map((s, i) => (
+          <article class="tile rv" style={`--d:${i}`}>
+            <div class="lbl"><i>{s.tag}</i></div>
+            <Icon name={s.icon} />
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="sec" id="skills" aria-labelledby="skills-title">
+    <SectionHeader n={next()} id="skills-title" top="Skills &" dim="tools" />
+    <SkillGroups groups={skills} />
+  </section>
+
+  <section class="sec" id="certifications" aria-labelledby="certifications-title">
+    <SectionHeader n={next()} id="certifications-title" top="Certs &" dim="education" />
+    {certifications.length > 0 && <CertificationList items={certifications} />}
     <EducationList items={education} />
   </section>
 
+  {articles.length > 0 && (
+    <section class="lately" id="lately" aria-labelledby="lately-title">
+      <div class="lately-h rv"><h2 class="lbl" id="lately-title">▸ Lately</h2></div>
+      <div class="late" id="lateTrack" tabindex="0" role="region" aria-label="Recent articles, scroll sideways for more">
+        {articles.map(({ data: a }, i) => (
+          <a class="rv" style={`--d:${i % 3}`} href={a.url} target="_blank" rel="noopener noreferrer" hreflang={a.language} data-testid="article-card">
+            <span class="k">{a.platform}<i aria-hidden="true">↗</i></span><b>{a.title}</b><span class="s">{a.note}</span>
+          </a>
+        ))}
+      </div>
+      <CarouselNav track="lateTrack" item="article" />
+    </section>
+  )}
+
   {posts.length > 0 && (
-    <section class="site-section" id="blog" aria-labelledby="blog-title">
-      <h2 id="blog-title" class="section-title">Blog</h2>
+    <section class="sec site-section" id="blog" aria-labelledby="blog-title">
+      <SectionHeader n={next()} id="blog-title" top="Blog" dim="posts" />
       <ul class="card-list">{posts.map((post) => <li><PostCard post={post} /></li>)}</ul>
       <p class="section-more"><a href="/rss.xml">RSS feed</a></p>
     </section>
   )}
 
-  {projects.length > 0 && (
-    <section class="site-section" id="portfolio" aria-labelledby="portfolio-title">
-      <h2 id="portfolio-title" class="section-title">Portfolio</h2>
-      <ul class="card-list">{projects.map((project) => <li><ProjectCard project={project} /></li>)}</ul>
-    </section>
-  )}
-
   {courses.length > 0 && (
-    <section class="site-section" id="courses" aria-labelledby="courses-title">
-      <h2 id="courses-title" class="section-title">Courses</h2>
+    <section class="sec site-section" id="courses" aria-labelledby="courses-title">
+      <SectionHeader n={next()} id="courses-title" top="Courses" dim="& lessons" />
       <ul class="card-list">{courses.map((course) => <li><CourseCard course={course} /></li>)}</ul>
     </section>
   )}
 
   {books.length > 0 && (
-    <section class="site-section" id="library" aria-labelledby="library-title">
-      <h2 id="library-title" class="section-title">Library</h2>
+    <section class="sec site-section" id="library" aria-labelledby="library-title">
+      <SectionHeader n={next()} id="library-title" top="Library" dim="books" />
       <ul class="card-list">{books.map((book) => <li><BookCard book={book} /></li>)}</ul>
     </section>
   )}

@@ -3,7 +3,7 @@
  * (playwright.config.ts selects @live tests in that mode).
  */
 import { expect, test } from '@playwright/test';
-import { ALL_ROUTES } from './routes';
+import { ALL_ROUTES, ROUTES } from './routes';
 
 test.describe('live site @live', () => {
   for (const route of ALL_ROUTES) {
@@ -25,9 +25,10 @@ test.describe('live site @live', () => {
   });
 
   test('URLs without a trailing slash redirect', async ({ request }) => {
-    const response = await request.get('/blog', { maxRedirects: 0 });
+    const path = ROUTES.project.replace(/\/$/, '');
+    const response = await request.get(path, { maxRedirects: 0 });
     expect([301, 302, 308]).toContain(response.status());
-    expect(response.headers().location).toMatch(/\/blog\/$/);
+    expect(response.headers().location).toMatch(new RegExp(`${path}/$`));
   });
 
   test('HTTP redirects to HTTPS', async ({ request, baseURL }) => {

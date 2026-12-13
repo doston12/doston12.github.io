@@ -2,12 +2,13 @@
 import type { CollectionEntry } from 'astro:content';
 interface Props { groups: CollectionEntry<'skills'>[] }
 const { groups } = Astro.props;
+let narrow = 0;
 ---
-<dl class="skills">
-  {groups.map(({ data }) => (
-    <div class="skills__group" data-testid="skill-group">
-      <dt class="skills__area">{data.area}</dt>
-      <dd class="skills__list">{data.skills.join(', ')}</dd>
+<div class="skills">
+  {groups.map(({ data }, i) => (
+    <div class:list={['grp', 'rv', { w: data.wide }]} style={`--d:${data.wide ? i % 2 : narrow++ % 3}`} data-testid="skill-group">
+      <h3><i aria-hidden="true">{String.fromCharCode(65 + i)}</i>{data.area}</h3>
+      <ul class="chips">{data.skills.map((s) => <li>{s}</li>)}</ul>
     </div>
   ))}
-</dl>
+</div>

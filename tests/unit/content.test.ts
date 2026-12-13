@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { byDateDesc, encodeEmail, experienceOrder, formatYearMonth, lessonSlug, neighbours, published, readingTime } from '../../src/lib/content';
+import { byDateDesc, encodeEmail, experienceOrder, formatYearMonth, lessonSlug, neighbours, periodLabel, published, readingTime } from '../../src/lib/content';
+import { isValidPeriod, monthValue } from '../../src/lib/content-rules';
 
 describe('readingTime', () => {
   it('is at least one minute', () => {
@@ -46,8 +47,9 @@ describe('published', () => {
 });
 
 describe('formatting', () => {
-  it('formats year-month and present', () => {
+  it('formats year-month, a bare year and present', () => {
     expect(formatYearMonth('2024-03')).toBe('Mar 2024');
+    expect(formatYearMonth('2024')).toBe('2024');
     expect(formatYearMonth('present')).toBe('Present');
   });
   it('takes the last path segment as lesson slug', () => {
@@ -62,4 +64,25 @@ describe('encodeEmail (FR-012)', () => {
     expect(encoded).not.toContain('@');
     expect(Buffer.from(encoded, 'base64').toString('utf8').split('').reverse().join('')).toBe('sam@example.com');
   });
+});
+
+describe('year-only periods', () => {
+  it('orders a bare year like January of that year', () => {
+    expect(monthValue('2022')).toBe(monthValue('2022-01'));
+    expect(isValidPeriod('2022', '2025')).toBe(true);
+    expect(isValidPeriod('2025', '2022')).toBe(false);
+  });
+  it('sorts mixed year and year-month roles newest first', () => {
+    const roles = [{ start: '2019-08', end: '2020-09' }, { start: '2025', end: 'present' }, { start: '2022', end: '2025' }];
+    expect(roles.sort(experienceOrder).map((r) => r.start)).toEqual(['2025', '2022', '2019-08']);
+  });
+});
+
+describe('periodLabel (experience timeline)', () => {
+  it('current role', () => expect(periodLabel('2025', 'present')).toEqual({ main: '2025 — now', sub: 'present' }));
+  it('multi-year role shows the duration', () => {
+    expect(periodLabel('2022', '2025')).toEqual({ main: '2022 — 2025', sub: '3 years' });
+    expect(periodLabel('2019-08', '2020-09')).toEqual({ main: '2019 — 2020', sub: '1 year' });
+  });
+  it('role inside one year shows the months', () => expect(periodLabel('2021-03', '2021-07')).toEqual({ main: '2021', sub: 'Mar — Jul' }));
 });

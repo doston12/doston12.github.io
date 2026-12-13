@@ -1,9 +1,6 @@
 ---
 import ContactLinks from './ContactLinks.astro';
-import { getProfile } from '../lib/collections';
-const { data } = await getProfile();
 ---
-<footer class="site-footer" data-testid="site-footer">
+<footer class="foot" data-testid="site-footer">
   <ContactLinks variant="footer" />
-  <p class="site-footer__meta">© {new Date().getFullYear()} {data.name}</p>
 </footer>

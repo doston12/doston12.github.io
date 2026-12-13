@@ -38,7 +38,29 @@ export function published<T extends { data: { draft?: boolean } }>(items: T[]): 
 export function formatYearMonth(value: string): string {
   if (value === 'present') return 'Present';
   const [y, m] = value.split('-').map(Number);
+  if (!m) return String(y);
   return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+
+const MONTH = (value: string) => {
+  const m = Number(value.split('-')[1]);
+  return m ? new Date(Date.UTC(2000, m - 1, 1)).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) : '';
+};
+
+/**
+ * Experience period as the design shows it: a main line ("2022 — 2025", "2025 — now", "2021")
+ * and a small line (duration, "present", or "Mar — Jul" for a role inside one year).
+ */
+export function periodLabel(start: string, end: string): { main: string; sub: string } {
+  const startYear = Number(start.slice(0, 4));
+  if (end === 'present') return { main: `${startYear} — now`, sub: 'present' };
+  const endYear = Number(end.slice(0, 4));
+  if (startYear === endYear) {
+    const months = [MONTH(start), MONTH(end)].filter(Boolean);
+    return { main: String(startYear), sub: months.length === 2 ? `${months[0]} — ${months[1]}` : '' };
+  }
+  const years = endYear - startYear;
+  return { main: `${startYear} — ${endYear}`, sub: `${years} ${years === 1 ? 'year' : 'years'}` };
 }
 
 /** Date → "12 Dec 2026". */

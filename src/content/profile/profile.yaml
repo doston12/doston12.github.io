@@ -1,22 +1,23 @@
-# PLACEHOLDER content (matches design/BRIEF.md). Replace with your real details.
-name: Sam Carter
-headline: SDET · AI QA Engineer
-summary: >-
-  I help product teams ship software they can trust. I design test strategies, build
-  automation frameworks that developers actually run, and test AI features where the output is
-  never the same twice. Available for contract work, remote.
-availability:
-  status: available
-  note: Available for contracts from February 2027
-location: Remote
-timezone: UTC+5
-email: sam@example.com
-linkedin: https://www.linkedin.com/in/samcarter/
-github: https://github.com/samcarter
-services:
-  - title: Test automation from zero
-    description: API and UI frameworks in Python or TypeScript, wired into CI.
-  - title: Testing AI features
-    description: Evaluation sets, LLM-as-judge checks, regression suites for prompts and agents.
-  - title: QA strategy for a release
-    description: Risk-based test plans, exploratory sessions, clear go/no-go reporting.
+# Single profile entry. Field reference: specs/001-sdet-portfolio-site/data-model.md
+name: "Doston Matyakubov"
+role: "SDET · AI QA Engineer"
+headline: "Senior SDET · AI-driven test automation."
+summary: "Senior SDET in Dublin: layered Python test automation, AI-assisted testing with agentic workflows, and formal, risk-based test design."
+intro: ["I design layered test automation across component, contract, API and UI levels, pushing each check to the fastest layer that can catch it, and gate every release through CI. I've built and evolved automation frameworks used by 15+ engineering teams.", "Today I lead AI-assisted testing: agentic workflows that design, write and review tests with a human sign-off. Underneath it is formal, ISTQB Advanced-level test design: risk-based analysis, boundary values, equivalence classes and state transitions, so tests target real risk, not just code paths."]
+availability: {"status": "available", "note": "Available now"}
+location: "Dublin, Ireland"
+workMode: "Remote/Hybrid"
+engagementTypes: "Contract · Full-time"
+timezone: "UTC+0"
+rightToWork: "Stamp 4 · no sponsorship needed"
+experienceYears: "5+ years"
+email: "doston111.matyakubov@gmail.com"
+linkedin: "https://www.linkedin.com/in/dostonbek-matyakubov/"
+github: "https://github.com/doston12"
+medium: "https://medium.com/@dastan12"
+photo: "../../assets/doston-matyakubov.jpg"
+photoAlt: "Doston Matyakubov"
+highlights: ["Python", "pytest", "Playwright", "Contract testing", "CI/CD", "AI-assisted test automation", "Agentic AI workflows (Claude Code)", "ISTQB Certified", "AWS Certified"]
+tools: ["Python", "pytest", "Playwright", "Selenium", "REST / OpenAPI", "Postman", "Pact", "Locust", "Datadog", "GitLab CI", "GitHub Actions", "Docker", "AWS", "Linux"]
+servicesNote: "Four areas I lead, from proposal to production."
+services: [{"tag": "AI", "icon": "spark", "title": "AI agents for test automation", "description": "I build agentic AI workflows that design, write and review tests, with a human sign-off before merge, and make AI-assisted testing part of the team's everyday engineering practice."}, {"tag": "Strategy", "icon": "terminal", "title": "Automation strategy & frameworks", "description": "I split coverage into component, contract, API and UI end-to-end layers, and push each check down to the lowest, fastest layer that can catch it, like running 1,100+ API tests in-process through Django's test client instead of over HTTP."}, {"tag": "Initiatives", "icon": "target", "title": "New quality practices", "description": "I bring in practices that build quality in, from proposal to adoption: shift-left testing in refinement, flaky-test quarantine with clear ownership, and root-cause analysis that turns every escaped defect into a new test."}, {"tag": "Delivery", "icon": "flag", "title": "CI quality gates & release readiness", "description": "I design and run the CI quality gates that decide whether a build ships, with metrics dashboards that track flaky tests, failure trends and escaped defects, so every release gets a go/no-go based on data, not gut feeling."}]

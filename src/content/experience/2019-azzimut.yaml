@@ -1,0 +1,8 @@
+role: "QA Engineer"
+organisation: "Azzimut LLC"
+location: "remote (USA)"
+start: "2019-08"
+end: "2020-09"
+engagement: "employee"
+outcomes: ["Ran functional, regression, smoke and acceptance testing in an Agile team, mapping every test case to its requirement in TestRail and Jira for full coverage.", "Tested a Windows security driver across a wide range of Windows versions and configurations: installation, compatibility and security-focused testing that validated its countermeasure behaviour.", "Used exploratory testing and targeted scripts to find edge cases that scripted test cases missed.", "Wrote test plans, detailed test cases and process documentation, and reported quality metrics, release readiness and risks to senior management.", "Built a Python and Selenium UI automation framework with 250+ E2E tests, run from Jenkins on a Dockerized Selenium Grid."]
+technologies: ["Manual & exploratory testing", "TestRail", "Jira", "Python", "Selenium", "pytest", "Jenkins", "Docker"]

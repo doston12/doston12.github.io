@@ -1,0 +1,8 @@
+role: "QA Automation Engineer"
+organisation: "QAD"
+location: "Dublin, Ireland"
+start: "2022"
+end: "2025"
+engagement: "employee"
+outcomes: ["Owned cross-team automation stability during a legacy-to-Java (Progress to Java) conversion, adapting UI and API suites from five teams.", "Built a Python Locust load-simulation tool that models real user workflows with ramp-up, steady-state and spike traffic to surface latency and error-rate regressions.", "Implemented GitLab CI pipelines during the Bamboo-to-GitLab migration: nightly regression plus per-build sanity runs.", "Improved a company-wide automation framework used by 15+ teams with modular enhancements and bug fixes.", "Built UI visual regression tests with Python, Pixelmatch and OpenCV, and Selenium scripts that catch memory leaks in web UI screens.", "Converted legacy JMeter API tests into Python."]
+technologies: ["Python", "Selenium", "behave", "Locust", "JMeter", "GitLab CI", "Bamboo"]

@@ -1,0 +1,12 @@
+---
+/** Prev/next buttons and an "x–y of N" counter for a horizontal carousel. Hidden until JS shows it. */
+interface Props { track: string; item: string }
+const { track, item } = Astro.props;
+---
+<div class="car-bar">
+  <div class="car-nav" data-track={track} hidden>
+    <button class="car-btn" type="button" data-dir="-1" aria-controls={track} aria-label={`Previous ${item}`}>←</button>
+    <span class="car-count" aria-live="polite"></span>
+    <button class="car-btn" type="button" data-dir="1" aria-controls={track} aria-label={`Next ${item}`}>→</button>
+  </div>
+</div>

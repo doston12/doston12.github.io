@@ -1,0 +1,7 @@
+role: "SDET"
+organisation: "RapidRatings"
+start: "2025"
+end: "present"
+engagement: "employee"
+outcomes: ["Built a Python API test framework on an OpenAPI-generated client and converted 1,100+ Datadog Synthetics tests into it, increasing coverage and cutting execution time from over 50 minutes to under 20.", "Introduced consumer-driven contract testing, from proof of concept to production, catching breaking API changes between services before deployment.", "Owned the GitHub Actions test pipelines end to end, including automated OpenAPI client generation and releases, and scripts that analyse test metrics and auto-classify failures.", "Implemented Playwright E2E tests, using Playwright MCP and the Playwright CLI, with reusable test harnesses and automated test-data management."]
+technologies: ["Python", "pytest", "Playwright", "OpenAPI", "GitHub Actions", "Datadog", "AI-assisted test automation", "Agentic AI test workflows"]

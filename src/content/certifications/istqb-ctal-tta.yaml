@@ -1,4 +1,6 @@
-name: ISTQB Certified Tester, Advanced Level Technical Test Analyst
-issuer: ISTQB
-date: 2024-06-01
-verifyUrl: https://scr.istqb.org/
+name: "ISTQB Certified Tester, Advanced Level Technical Test Analyst"
+issuer: "ISTQB"
+level: "Advanced Level"
+seal: "TTA"
+verifyUrl: "https://www.linkedin.com/in/dostonbek-matyakubov/details/certifications/"
+order: 1
