@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import { getCourses, getLessons } from '../../../lib/collections';
+import { lessonSlug } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getCourses()).map((course) => ({ params: { course: course.id }, props: { course } }));
+}
+const { course } = Astro.props;
+const { Content } = await render(course);
+const lessons = await getLessons(course.id);
+---
+<ArticleLayout back={{ href: '/#courses', label: 'All courses' }} title={course.data.title} description={course.data.summary} type="website">
+  <p slot="meta" class="meta"><span class="course-level">{course.data.level}</span> · {lessons.length} lessons</p>
+  <Content />
+  <section slot="after" class="course-outline" aria-labelledby="outcomes-title">
+    <h2 id="outcomes-title">What you will be able to do</h2>
+    <ul data-testid="course-outcomes">{course.data.outcomes.map((o) => <li>{o}</li>)}</ul>
+    <h2>Lessons</h2>
+    <ol data-testid="course-lessons">
+      {lessons.map((l) => <li><a href={`/courses/${course.id}/${lessonSlug(l.id)}/`}>{l.data.title}</a>{l.data.youtubeId && <span class="meta"> · video</span>}</li>)}
+    </ol>
+  </section>
+</ArticleLayout>

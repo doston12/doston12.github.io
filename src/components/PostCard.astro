@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime } from '../lib/content';
+import { getTopic } from '../lib/collections';
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const topics = await Promise.all(post.data.topics.map((t) => getTopic(t.id)));
+---
+<article class="card post-card" data-testid="post-card">
+  <h3 class="card__title"><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+  <p class="meta">
+    <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{formatDate(post.data.pubDate)}</time>
+    · {readingTime(post.body)} min read ·
+    {topics.map((t, i) => t && <>{i > 0 && ', '}<a href={`/blog/topics/${t.id}/`}>{t.data.name}</a></>)}
+  </p>
+  <p class="card__text">{post.data.description}</p>
+</article>

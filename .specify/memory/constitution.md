@@ -1,13 +1,10 @@
 <!--
 Sync Impact Report
-- Version change: (template) → 1.0.0
-- Modified principles: all template placeholders replaced (initial ratification)
-- Added principles: I. Honest, Verifiable Content; II. Minimalism & Readability;
-  III. Credentials That Matter; IV. Content as Code; V. The Site Is the Proof (Quality Gates);
-  VI. Performance & Accessibility; VII. Confidentiality & Privacy
-- Added sections: Hosting & Technical Constraints; Development Workflow & Quality Gates
-- Removed sections: none
-- Follow-up TODOs: none
+- Version change: 1.0.0 → 2.0.0 (MAJOR: hosting constraint redefined)
+- Modified sections: "Hosting & Technical Constraints" (AWS + IaC → GitHub Pages, no infrastructure
+  to run); Principle VII unchanged
+- Removed: AWS-specific rules (IaC, IAM, budget, response security headers)
+- Follow-up: spec FR-029/SC-007, plan, research R7/R8/R10, contracts updated to match
 -->
 
 # Personal Website (SDET / AI QA Engineer) Constitution
@@ -97,24 +94,21 @@ contractor.
 
 ## Hosting & Technical Constraints
 
-- Hosting is on AWS. Infrastructure MUST be defined as code (for example AWS CDK,
-  Terraform or SAM). No click-ops resources in production.
-- Static-first architecture: pages are pre-rendered and served from a CDN over HTTPS.
-  Server-side components (for example a contact-form handler) are added only when a
-  feature truly needs them, and each one MUST be justified in the feature's plan.
-- Running cost MUST stay low (target: a few USD per month at personal-site traffic).
-  Prefer pay-per-use or serverless services over always-on servers.
-- Security baseline: HTTPS only, HSTS, strict Content-Security-Policy and other
-  standard security headers, least-privilege IAM for deployment, no secrets in the
-  repository (CI uses OIDC or a secret store).
-- A custom domain with DNS and TLS managed in AWS.
+- Hosting is GitHub Pages from the public GitHub repository, published by GitHub Actions.
+  The owner runs no servers and pays nothing for hosting.
+- Static only: every page is pre-rendered HTML. Anything that would need a server (forms,
+  accounts, payments, comments) is out of scope unless a third-party embed covers it.
+- The site is served from the domain root: a `<username>.github.io` repository, or a custom
+  domain added later in the Pages settings. HTTPS is always enforced.
+- Security baseline within GitHub Pages limits: HTTPS only, a strict Content-Security-Policy
+  set by `<meta>` tag, no inline scripts, no third-party scripts, no secrets in the repository.
 
 ## Development Workflow & Quality Gates
 
 - Work follows the Spec Kit flow: specify → clarify → plan → tasks → implement, one
   feature branch per spec.
 - Every merge to the main branch triggers CI with the gates in Principle V; a passing
-  main branch auto-deploys to production.
+  main branch auto-deploys to GitHub Pages.
 - Pull requests that add or change content are checked against Principles I, III and VII.
 - Dependencies are kept minimal and updated regularly; each new runtime dependency
   needs a stated reason.
@@ -130,4 +124,4 @@ contractor.
 - Any exception to a principle MUST be recorded in the relevant plan's Complexity
   Tracking section with justification.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12
+**Version**: 2.0.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12

@@ -1,0 +1,13 @@
+---
+import { getPosts, getTopics } from '../lib/collections';
+interface Props { current?: string }
+const { current } = Astro.props;
+const [topics, posts] = await Promise.all([getTopics(), getPosts()]);
+const used = topics.filter((t) => posts.some((p) => p.data.topics.some((r) => r.id === t.id)));
+---
+<nav class="topic-filter" aria-label="Topics" data-testid="topic-filter">
+  <ul class="tags">
+    <li><a href="/#blog">All</a></li>
+    {used.map((t) => <li><a href={`/blog/topics/${t.id}/`} aria-current={current === t.id ? 'page' : undefined}>{t.data.name}</a></li>)}
+  </ul>
+</nav>

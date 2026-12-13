@@ -1,0 +1,76 @@
+# Publish to GitHub Pages after every gate passes on main (FR-028).
+# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  gates:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      site_url: ${{ steps.pages.outputs.base_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Site must be served from the domain root
+        if: ${{ steps.pages.outputs.base_path != '' && steps.pages.outputs.base_path != '/' }}
+        run: |
+          echo "::error::Pages serves this repo under '${{ steps.pages.outputs.base_path }}'. Name the repo <username>.github.io or set a custom domain."
+          exit 1
+      - run: npm ci
+      - name: Build with the production URL
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  smoke:
+    name: G8 – live smoke test
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium
+        env:
+          BASE_URL: ${{ needs.build.outputs.site_url }}

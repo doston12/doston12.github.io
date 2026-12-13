@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getPosts, getTopic } from '../../lib/collections';
+import { formatDate, readingTime } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const topics = await Promise.all(post.data.topics.map((t) => getTopic(t.id)));
+const d = post.data;
+---
+<ArticleLayout back={{ href: '/#blog', label: 'All posts' }} title={d.title} description={d.description} image={d.cover?.src} headings={headings}>
+  <p slot="meta" class="meta" data-testid="post-meta">
+    <time datetime={d.pubDate.toISOString().slice(0, 10)}>{formatDate(d.pubDate)}</time>
+    {d.updatedDate && <> · Updated <time datetime={d.updatedDate.toISOString().slice(0, 10)}>{formatDate(d.updatedDate)}</time></>}
+    · {readingTime(post.body)} min read ·
+    {topics.map((t, i) => t && <>{i > 0 && ', '}<a href={`/blog/topics/${t.id}/`}>{t.data.name}</a></>)}
+  </p>
+  <Content />
+</ArticleLayout>

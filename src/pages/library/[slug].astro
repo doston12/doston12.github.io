@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getBooks } from '../../lib/collections';
+import { formatDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getBooks()).map((book) => ({ params: { slug: book.id }, props: { book } }));
+}
+const { book } = Astro.props;
+const { Content } = await render(book);
+const d = book.data;
+---
+<ArticleLayout back={{ href: '/#library', label: 'Library' }} title={d.title} description={d.takeaway}>
+  <div slot="meta">
+    <p class="meta">{d.author} · finished <time datetime={d.finished.toISOString().slice(0, 10)}>{formatDate(d.finished)}</time></p>
+    <p class="lead" data-testid="book-takeaway">{d.takeaway}</p>
+    {d.link && <p><a href={d.link} target="_blank" rel="noopener noreferrer">About the book</a></p>}
+  </div>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const d = project.data;
+---
+<article class="card project-card" data-testid="project-card">
+  <h3 class="card__title"><a href={`/portfolio/${project.id}/`}>{d.name}</a></h3>
+  <p class="card__text">{d.tagline}</p>
+  <p class="meta">{d.technologies.join(', ')} · <span class:list={['status', `status--${d.status}`]}>{d.status}</span></p>
+</article>

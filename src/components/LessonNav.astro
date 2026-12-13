@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { lessonSlug } from '../lib/content';
+interface Props { courseId: string; prev?: CollectionEntry<'lessons'>; next?: CollectionEntry<'lessons'> }
+const { courseId, prev, next } = Astro.props;
+---
+<nav class="lesson-nav" aria-label="Lessons" data-testid="lesson-nav">
+  {prev ? <a rel="prev" href={`/courses/${courseId}/${lessonSlug(prev.id)}/`}>← {prev.data.title}</a> : <span />}
+  <a href={`/courses/${courseId}/`}>Course outline</a>
+  {next ? <a rel="next" href={`/courses/${courseId}/${lessonSlug(next.id)}/`}>{next.data.title} →</a> : <span />}
+</nav>

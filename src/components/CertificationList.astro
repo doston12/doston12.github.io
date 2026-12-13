@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { items: CollectionEntry<'certifications'>[] }
+const { items } = Astro.props;
+---
+<ul class="certs">
+  {items.map(({ data }) => (
+    <li class="certs__item" data-testid="certification">
+      <span class="certs__name">{data.name}</span>
+      <span class="certs__meta">{data.issuer} · <time datetime={data.date.toISOString().slice(0, 10)}>{data.date.getUTCFullYear()}</time></span>
+      {data.verifyUrl && <a class="certs__verify" href={data.verifyUrl} target="_blank" rel="noopener noreferrer">Verify<span class="visually-hidden"> {data.name}</span></a>}
+    </li>
+  ))}
+</ul>

@@ -19,7 +19,8 @@ derived from its file name (slug).
 | email | email | yes | rendered obfuscated only |
 | linkedin | URL | yes | must be a linkedin.com URL |
 | github | URL | no | |
-| photo | image | no | |
+| photo | image | no | `photoAlt` recommended |
+| services | {title, description}[] | no | ≤ 4; "How I can help" section (added from design brief) |
 
 ## Experience (`src/content/experience/*.yaml`)
 

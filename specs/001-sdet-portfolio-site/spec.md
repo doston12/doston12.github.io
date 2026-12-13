@@ -12,7 +12,12 @@ down to see where I worked and what I did). Sections: about me + CV, blog (topic
 SDET, AI QA), portfolio and other projects (links, what it is, how to use it), courses I teach
 (mostly text, optional YouTube video embedded), and my library (reviews of books I have read and
 finished). Contact: email and LinkedIn only. Minimal, simple, professional; no made-up metrics, no
-irrelevant certificates. Hosted on AWS as a proper website."
+irrelevant certificates. Hosted on AWS as a proper website." Amended 2026-12-12: host on GitHub Pages instead (owner does not want to run hosting).
+
+> **Amendment 2026-12-12 (layout)**: the site is a single page. The home page holds the CV
+> followed by Blog, Portfolio, Courses and Library sections that list their items; the menu jumps
+> to those sections. Each item (post, project, course and its lessons, book review) opens its own
+> page with a link back to its section. There are no separate section list pages.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -61,8 +66,9 @@ contact them after one visit.
 
 ### User Story 2 - Read blog posts on QA, SDET and AI QA (Priority: P2)
 
-A visitor opens the Blog, sees a list of posts (newest first) with title, date, short
-description and topic, filters by topic (Full-stack QA, SDET, AI QA), and reads a post with
+A visitor scrolls to (or jumps via the menu to) the Blog section of the home page, sees posts
+(newest first) with title, date, short description and topic, can open a topic page (Full-stack
+QA, SDET, AI QA) to see only that topic, and reads a post on its own page with
 clean formatting for text, code samples, images and diagrams.
 
 **Why this priority**: Articles show expertise in action and bring search traffic. This is the
@@ -73,9 +79,9 @@ can find a post by topic, read it comfortably, including code blocks, and share 
 
 **Acceptance Scenarios**:
 
-1. **Given** the blog list, **Then** posts appear newest first, each with title, publish date,
+1. **Given** the Blog section of the home page, **Then** posts appear newest first, each with title, publish date,
    estimated reading time, topic(s) and summary.
-2. **Given** a visitor selects a topic, **Then** only posts in that topic are listed.
+2. **Given** a visitor opens a topic page (from a topic label), **Then** only posts in that topic are listed.
 3. **Given** a post contains code, **Then** code is shown in a monospaced, syntax-highlighted
    block that can be copied.
 4. **Given** a post is shared on LinkedIn or another social site, **Then** the link preview
@@ -87,7 +93,7 @@ can find a post by topic, read it comfortably, including code blocks, and share 
 
 ### User Story 3 - Explore portfolio projects (Priority: P3)
 
-A visitor opens Portfolio and sees the owner's projects (test frameworks, tools, AI-assisted
+In the Portfolio section of the home page a visitor sees the owner's projects (test frameworks, tools, AI-assisted
 QA pipelines, open-source work). Each project has its own page explaining what it is, what
 problem it solves, the owner's role, technologies used, how to use it (install and usage
 steps), and links to the repository, documentation or live demo.
@@ -100,7 +106,7 @@ owner.
 
 **Acceptance Scenarios**:
 
-1. **Given** the portfolio list, **Then** each project shows name, one-line description, main
+1. **Given** the Portfolio section, **Then** each project shows name, one-line description, main
    technologies and status (active, maintained, archived).
 2. **Given** a project page, **Then** it contains sections: overview, problem solved, owner's
    role, how to use it, and links (repository, docs, demo) where they exist.
@@ -113,7 +119,7 @@ owner.
 
 ### User Story 4 - Take a course taught by the owner (Priority: P4)
 
-A learner opens Courses, sees the list of courses (title, level, short description, number of
+In the Courses section of the home page a learner sees the courses (title, level, short description, number of
 lessons), opens a course, and reads its lessons in order. Lessons are mainly text with code
 samples; some include a video that plays on the page from YouTube.
 
@@ -126,7 +132,7 @@ on the page.
 
 **Acceptance Scenarios**:
 
-1. **Given** the courses list, **Then** each course shows title, level, summary, lesson count
+1. **Given** the Courses section, **Then** each course shows title, level, summary, lesson count
    and estimated total time.
 2. **Given** a course page, **Then** it shows the course outline (ordered lessons) and what the
    learner will be able to do after completing it.
@@ -142,7 +148,7 @@ on the page.
 
 ### User Story 5 - Browse the owner's library of book reviews (Priority: P5)
 
-A visitor opens Library and sees the books the owner has read and finished, each with title,
+In the Library section of the home page a visitor sees the books the owner has read and finished, each with title,
 author, finish date, cover image and a short review. Clicking a book opens the full review.
 
 **Why this priority**: A personal touch that shows how the owner learns; lowest business
@@ -153,7 +159,7 @@ and read each review.
 
 **Acceptance Scenarios**:
 
-1. **Given** the library list, **Then** books appear most recently finished first, each with
+1. **Given** the Library section, **Then** books appear most recently finished first, each with
    cover, title, author, finish date and a one-to-two-sentence takeaway.
 2. **Given** a book entry, **When** the visitor opens it, **Then** the full review is shown.
 3. **Given** a book has no cover image, **Then** a neutral placeholder with title and author is
@@ -187,8 +193,8 @@ publishing time target the review is live, and nothing else in the repository ch
 
 ### Edge Cases
 
-- A section has no content yet (for example no courses): the section is hidden from the menu
-  instead of showing an empty page.
+- A section has no content yet (for example no courses): the section and its menu item are
+  hidden.
 - A visitor requests a page that does not exist: a simple "page not found" page with links to
   the main sections.
 - A blog post or lesson is very long: in-page headings and a table of contents keep it
@@ -209,8 +215,10 @@ publishing time target the review is live, and nothing else in the repository ch
 
 **Site structure and navigation**
 
-- **FR-001**: The site MUST have these top-level sections: Home (CV), Blog, Portfolio, Courses,
-  Library. Sections with no published content MUST be hidden from navigation.
+- **FR-001**: The site MUST be a single home page with sections in this order: CV (introduction,
+  services, experience, skills, certifications, education), Blog, Portfolio, Courses, Library.
+  The menu MUST link to these sections on the page. Each item MUST open on its own page with a
+  link back to its section. Sections with no published content MUST be hidden with their menu item.
 - **FR-002**: Every page MUST show the same header navigation and a footer with email and
   LinkedIn links.
 - **FR-003**: The site MUST provide a "page not found" page linking to the main sections.
@@ -220,7 +228,7 @@ publishing time target the review is live, and nothing else in the repository ch
 
 - **FR-005**: The home page MUST present, in order: introduction (name, role, summary,
   availability, contact), experience timeline, skills grouped by area, certifications,
-  education. Optional: selected projects and latest posts teasers.
+  education, followed by the content sections (FR-001).
 - **FR-006**: Each experience entry MUST include role, organisation (or a confidential generic
   description), location or "remote", start and end period, and a list of responsibilities
   and outcomes.
@@ -228,8 +236,8 @@ publishing time target the review is live, and nothing else in the repository ch
   progress bars or ratings for skills.
 - **FR-008**: Certifications MUST include name, issuer, date obtained, and a verification link
   if the issuer provides one.
-- **FR-009**: The home page MUST print as a clean CV (navigation, footer and decorative
-  elements hidden; no content cut across pages where avoidable).
+- **FR-009**: The home page MUST print as a clean CV (navigation, footer, content sections and
+  decorative elements hidden; no content cut across pages where avoidable).
 - **FR-010**: The availability status (for example "Available for contracts from <month>" or
   "Not currently available") MUST be editable as content.
 
@@ -243,7 +251,7 @@ publishing time target the review is live, and nothing else in the repository ch
 
 - **FR-013**: Posts MUST have title, publish date, summary, topic(s) and body; optional
   updated date, cover image and draft flag.
-- **FR-014**: The blog MUST support filtering by topic; initial topics are Full-stack QA,
+- **FR-014**: The blog MUST support browsing by topic (one page per topic); initial topics are Full-stack QA,
   SDET and AI QA, and the topic list MUST be extendable as content.
 - **FR-015**: Posts MUST support headings, lists, links, images, tables, quotes and
   syntax-highlighted code blocks with a copy action.
@@ -284,8 +292,9 @@ publishing time target the review is live, and nothing else in the repository ch
   MUST NOT require changing layout code.
 - **FR-028**: Publishing MUST be blocked when content validation, link checks, accessibility
   checks, page smoke tests or performance budgets fail.
-- **FR-029**: The site MUST be served over HTTPS on a custom domain from AWS, with security
-  headers per the constitution.
+- **FR-029**: The site MUST be served over HTTPS by GitHub Pages from the domain root
+  (`<username>.github.io`, or a custom domain later), with a Content-Security-Policy per the
+  constitution.
 - **FR-030**: Visitor analytics, if enabled, MUST be cookieless and require no consent banner.
 
 ### Key Entities
@@ -322,8 +331,8 @@ publishing time target the review is live, and nothing else in the repository ch
   reported to the owner within one week.
 - **SC-006**: The printed home page fits a complete CV in at most 3 pages with no cut-off
   entries.
-- **SC-007**: The site stays available at least 99.9% of the time and costs no more than about
-  5 USD per month to run at personal-site traffic levels (excluding domain registration).
+- **SC-007**: The site costs nothing to host and needs no server maintenance by the owner
+  (excluding an optional custom domain).
 - **SC-008**: The site contains zero unsourced numeric claims and zero non-recognised
   certificates, checked at every content review.
 
@@ -340,7 +349,5 @@ publishing time target the review is live, and nothing else in the repository ch
 - The library lists finished books only, with a short takeaway and full review; no ratings.
 - Blog topics start as Full-stack QA, SDET and AI QA.
 - Site language is English only.
-- A custom domain will be registered or already exists; its name is decided during planning
-  and does not affect this specification.
-- Hosting is on AWS per the constitution; infrastructure details are decided in the plan.
+- Hosting is GitHub Pages; a custom domain is optional and can be added later.
 - Past employers and clients may be described generically when confidentiality requires it.

@@ -1,0 +1,16 @@
+---
+/** Click-to-load YouTube facade (FR-020): no YouTube request until the user presses play. */
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+---
+<figure class="youtube" data-youtube-id={id} data-youtube-title={title} data-testid="youtube">
+  <a class="youtube__link" href={watchUrl} target="_blank" rel="noopener noreferrer">
+    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+    <span class="youtube__play" aria-hidden="true">▶</span>
+    <span class="visually-hidden">Play video: {title}</span>
+  </a>
+</figure>
+<script>
+  import '../scripts/youtube';
+</script>

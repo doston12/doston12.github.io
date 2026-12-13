@@ -3,7 +3,6 @@
 ## Prerequisites
 
 - Node 24 LTS (Astro 7 needs ≥ 22.23.4; see `.nvmrc`)
-- AWS CLI v2 and an AWS account (deploy only)
 - GitHub CLI (`gh`) for repo setup
 
 ## Local development
@@ -22,7 +21,6 @@ npm run test:links     # G3 internal links on dist/
 npx playwright install --with-deps chromium webkit
 npm run test:e2e       # G4 + G5 smoke and accessibility
 npm run test:lhci      # G6 Lighthouse budgets
-npm --prefix infra test   # G7 CDK assertions
 npm run verify         # all of the above in order
 ```
 
@@ -42,18 +40,10 @@ Expected: every command exits 0.
 | US6 | Add a skill with `level: 90` | build fails (strict schema) |
 | US6 | Add an experience outcome "cut bugs by 40%" without `evidence` | build fails with the content-rule message |
 
-## First deploy (one-time, owner-approved)
+## First deploy (one-time, owner action)
 
-```bash
-cd infra
-npm ci
-npx cdk bootstrap                         # once per account/region
-npx cdk deploy GithubOidcStack            # creates deploy role for the GitHub repo
-npx cdk deploy SiteStack                  # without domain: serves on *.cloudfront.net
-# later, after registering a domain in Route 53:
-npx cdk deploy SiteStack -c domainName=<your-domain>
-```
-
-Then set repository variables `AWS_ROLE_ARN`, `AWS_REGION`, `SITE_BUCKET`,
-`CLOUDFRONT_DISTRIBUTION_ID`, `SITE_URL` (from stack outputs). Pushes to `main` deploy
-automatically after all gates pass.
+1. Create a public GitHub repository named `<username>.github.io` and push the code to `main`.
+2. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+3. The `Deploy to GitHub Pages` workflow runs all gates, publishes to
+   `https://<username>.github.io/`, then runs the live smoke test.
+4. Optional later: Settings → Pages → Custom domain, then tick "Enforce HTTPS".

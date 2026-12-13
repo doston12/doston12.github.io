@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import LessonNav from '../../../components/LessonNav.astro';
+import YouTube from '../../../components/YouTube.astro';
+import { getCourses, getLessonContext, getLessons } from '../../../lib/collections';
+import { lessonSlug } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const course of await getCourses()) {
+    for (const lesson of await getLessons(course.id)) {
+      paths.push({ params: { course: course.id, lesson: lessonSlug(lesson.id) }, props: { course, lesson } });
+    }
+  }
+  return paths;
+}
+const { course, lesson } = Astro.props;
+const { Content, headings } = await render(lesson);
+const { prev, next, index, lessons } = await getLessonContext(course.id, lesson.id);
+---
+<ArticleLayout title={lesson.data.title} description={`Lesson ${index + 1} of ${lessons.length} in ${course.data.title}.`} headings={headings}>
+  <p slot="before-title" class="meta"><a href={`/courses/${course.id}/`}>{course.data.title}</a> · Lesson {index + 1} of {lessons.length}</p>
+  {lesson.data.youtubeId && <YouTube id={lesson.data.youtubeId} title={lesson.data.title} />}
+  <Content />
+  <LessonNav slot="after" courseId={course.id} prev={prev} next={next} />
+</ArticleLayout>

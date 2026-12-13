@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getNavigation } from '../lib/collections';
+const nav = await getNavigation();
+---
+<BaseLayout title="Page not found" description="The page you are looking for does not exist." noindex>
+  <section class="not-found" data-testid="not-found">
+    <h1>Page not found</h1>
+    <p>The page you are looking for does not exist or has moved. Try one of these:</p>
+    <ul>{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+  </section>
+</BaseLayout>

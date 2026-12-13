@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Carter — SDET · AI QA Engineer</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #000000;
+    --fg-2: #4a4a4a;
+    --fg-3: #6b6b6b;
+    --line: #000000;
+    --line-soft: #e2e2e2;
+    --signal: #e63312;
+    --signal-text: #c42a0e;     /* AA on white for hover text */
+
+    --sans: "Helvetica Neue", Helvetica, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    --cols: 12;
+    --gutter: 1.5rem;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+    --fs-body: 1.0625rem;       /* 17px */
+    --fs-small: 0.875rem;
+    --fs-micro: 0.75rem;
+    --lh: 1.5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d0d0d; --fg: #f2f0eb; --fg-2: #bdbab3; --fg-3: #8e8b85;
+      --line: #f2f0eb; --line-soft: #2a2a2a; --signal-text: #ff5a3c;
+    }
+  }
+  [data-theme="dark"] {
+    --bg: #0d0d0d; --fg: #f2f0eb; --fg-2: #bdbab3; --fg-3: #8e8b85;
+    --line: #f2f0eb; --line-soft: #2a2a2a; --signal-text: #ff5a3c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 400 var(--fs-body)/var(--lh) var(--sans);
+    letter-spacing: -0.003em;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { color: var(--signal-text); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+  .grid {
+    display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter);
+  }
+  /* Mobile: 4-col grid, everything spans full */
+  @media (max-width: 799px) {
+    :root { --cols: 4; --gutter: 1rem; }
+    .grid > * { grid-column: 1 / -1 !important; }
+  }
+
+  /* Header */
+  header.top { padding-top: 1.25rem; padding-bottom: 1.25rem; align-items: baseline; border-bottom: 2px solid var(--line); }
+  .mark { grid-column: 1 / 4; font-weight: 700; font-size: 0.9375rem; letter-spacing: -0.01em; text-decoration: none; }
+  .mark:hover { color: inherit; }
+  nav.primary { grid-column: 4 / 11; display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+  nav.primary a { font-size: 0.9375rem; font-weight: 500; text-decoration: none; padding-bottom: 0.2rem; border-bottom: 2px solid transparent; }
+  nav.primary a[aria-current] { border-bottom-color: var(--signal); }
+  nav.primary a:hover { color: inherit; border-bottom-color: var(--fg); }
+  .toggle {
+    grid-column: 11 / 13; justify-self: end; font: 500 0.8125rem/1 var(--sans); letter-spacing: 0.02em;
+    background: none; color: var(--fg); border: 1px solid var(--fg); padding: 0.4rem 0.6rem; cursor: pointer; border-radius: 0;
+  }
+  .toggle:hover { background: var(--fg); color: var(--bg); }
+  @media (max-width: 799px) {
+    header.top { row-gap: 0.75rem; position: relative; }
+    .toggle { position: absolute; right: 0; top: 1.05rem; }
+    nav.primary { gap: 0.25rem 1.1rem; }
+  }
+
+  /* Hero */
+  .hero { padding-top: clamp(3rem, 8vw, 7rem); padding-bottom: clamp(3rem, 6vw, 5.5rem); row-gap: 2rem; }
+  .hero h1 {
+    grid-column: 1 / -1; margin: 0; font-weight: 700;
+    font-size: clamp(4rem, 14.5vw, 13rem); line-height: 0.86; letter-spacing: -0.055em;
+    margin-left: -0.06em;
+  }
+  .hero h1 span { display: block; }
+  .hero .role { grid-column: 1 / 4; margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
+  .hero .summary { grid-column: 4 / 10; margin: 0; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.42; letter-spacing: -0.01em; max-width: 36em; }
+  .hero .side { grid-column: 10 / 13; display: flex; flex-direction: column; gap: 1.25rem; font-size: var(--fs-small); }
+  .avail { display: grid; grid-template-columns: auto 1fr; gap: 0 0.6rem; align-items: baseline; margin: 0; line-height: 1.4; }
+  .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--signal); display: inline-block; transform: translateY(-0.05rem); }
+  .avail b { font-weight: 700; }
+  .avail .sub { grid-column: 2; color: var(--fg-2); }
+  .actions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .actions li { border-bottom: 1px solid var(--line); }
+  .actions a, .actions button {
+    display: flex; justify-content: space-between; width: 100%; padding: 0.55rem 0; text-decoration: none;
+    font: 500 var(--fs-small)/1.3 var(--sans); color: var(--fg); background: none; border: 0; cursor: pointer; text-align: left;
+  }
+  .actions a::after, .actions button::after { content: "→"; }
+  .actions a:hover, .actions button:hover { color: var(--signal-text); }
+  .portrait { width: 4.5rem; height: 4.5rem; background: var(--fg); color: var(--bg); display: flex; align-items: flex-end; justify-content: flex-start; padding: 0.4rem 0.45rem; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.04em; line-height: 1; }
+
+  /* Sections */
+  section.grid { border-top: 1px solid var(--line); padding-top: 1.25rem; padding-bottom: clamp(3rem, 6vw, 5rem); row-gap: 1.25rem; }
+  .lbl { grid-column: 1 / 4; margin: 0; font-size: var(--fs-body); font-weight: 700; line-height: 1.3; letter-spacing: -0.005em; }
+  .lbl .n { display: block; font-weight: 400; color: var(--fg-3); font-size: var(--fs-small); margin-bottom: 0.2rem; font-variant-numeric: tabular-nums; }
+  .content { grid-column: 4 / 13; }
+  .content.narrow { grid-column: 4 / 10; }
+
+  /* Services: three columns on the grid */
+  .services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 1.5rem; }
+  .services li { grid-column: span 3; }
+  .services h3 { margin: 0 0 0.5rem; font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+  .services p { margin: 0; color: var(--fg-2); max-width: 26em; }
+  @media (max-width: 1099px) and (min-width: 800px) { .services li { grid-column: span 9; } .services p { max-width: 40em; } }
+
+  @media (max-width: 799px) { .services, .teasers { grid-template-columns: 1fr; } .services li, .teasers li, .teasers li:last-child { grid-column: 1 / -1; } }
+
+  /* Experience rows */
+  .row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); padding: 1.25rem 0 1.75rem; border-top: 1px solid var(--line-soft); }
+  .row:first-child { border-top: 0; padding-top: 0; }
+  .row .period { grid-column: 1 / 3; font-size: var(--fs-small); font-weight: 500; padding-top: 0.2rem; }
+  .row .period small { display: block; font-size: var(--fs-small); color: var(--fg-3); font-weight: 400; }
+  .row .main { grid-column: 3 / 9; }
+  .row h3 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+  .row .org { margin: 0.2rem 0 0.9rem; color: var(--fg-2); }
+  .row ul { list-style: none; margin: 0 0 0.9rem; padding: 0; max-width: 40em; }
+  .row ul li { position: relative; padding-left: 1.1rem; margin-bottom: 0.35rem; }
+  .row ul li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.45rem; height: 1px; background: var(--fg); }
+  .row .tech { margin: 0; font-size: var(--fs-small); color: var(--fg-3); }
+  @media (max-width: 799px) {
+    .row { grid-template-columns: 1fr; }
+    .row .period, .row .main { grid-column: 1 / -1; }
+    .row .period { display: flex; gap: 0.5rem; padding: 0 0 0.35rem; }
+    .row .period small { display: inline; }
+    .row .period small::before { content: "/ "; }
+  }
+
+  /* Skills table */
+  .kv { margin: 0; }
+  .kv > div { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); padding: 0.6rem 0; border-top: 1px solid var(--line-soft); }
+  .kv > div:first-child { border-top: 0; padding-top: 0; }
+  .kv dt { grid-column: 1 / 3; font-weight: 700; font-size: var(--fs-small); padding-top: 0.15rem; }
+  .kv dd { grid-column: 3 / 10; margin: 0; }
+  @media (max-width: 799px) { .kv > div { grid-template-columns: 1fr; } .kv dt, .kv dd { grid-column: 1 / -1; } }
+
+  /* Certs / education */
+  .list3 { list-style: none; margin: 0; padding: 0; }
+  .list3 li { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); padding: 0.6rem 0; border-top: 1px solid var(--line-soft); }
+  .list3 li:first-child { border-top: 0; padding-top: 0; }
+  .list3 .yr { grid-column: 1 / 3; font-size: var(--fs-small); font-weight: 500; padding-top: 0.15rem; }
+  .list3 .what { grid-column: 3 / 8; }
+  .list3 .what small { display: block; color: var(--fg-3); font-size: var(--fs-small); }
+  .list3 .act { grid-column: 8 / 10; justify-self: end; font-size: var(--fs-small); font-weight: 500; padding-top: 0.15rem; }
+  @media (max-width: 799px) {
+    .list3 li { grid-template-columns: 1fr auto; }
+    .list3 .yr { grid-column: 1 / -1; }
+    .list3 .what { grid-column: 1 / 2; }
+    .list3 .act { grid-column: 2 / 3; }
+  }
+
+  /* Teasers: four columns, small */
+  .teasers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 1.5rem; }
+  .teasers li { grid-column: span 2; font-size: var(--fs-small); line-height: 1.45; }
+  .teasers li:last-child { grid-column: span 3; }
+  .teasers .k { display: block; color: var(--fg-3); margin-bottom: 0.35rem; }
+  .teasers .t { display: block; font-weight: 500; color: var(--fg); }
+  .teasers .m { color: var(--fg-3); }
+  @media (max-width: 1099px) { .teasers li, .teasers li:last-child { grid-column: span 9; } }
+
+  /* Footer */
+  footer.grid { border-top: 2px solid var(--line); padding-top: 1.25rem; padding-bottom: 5rem; font-size: var(--fs-small); row-gap: 0.5rem; }
+  footer .f1 { grid-column: 1 / 4; font-weight: 700; }
+  footer .f2 { grid-column: 4 / 10; display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+  footer .f3 { grid-column: 10 / 13; justify-self: end; color: var(--fg-3); }
+  @media (max-width: 799px) { footer .f3 { justify-self: start; } }
+
+  .badge {
+    position: fixed; left: 0.75rem; bottom: 0.75rem; z-index: 10; text-decoration: none;
+    font: 500 0.6875rem/1 var(--sans); letter-spacing: 0.02em; text-transform: uppercase;
+    background: var(--fg); color: var(--bg); padding: 0.45rem 0.6rem;
+  }
+  .badge:hover { color: var(--bg); background: var(--signal); }
+
+  @media print {
+    @page { margin: 14mm; }
+    :root { --bg: #fff; --fg: #000; --fg-2: #222; --fg-3: #555; --line: #000; --line-soft: #ccc; --fs-body: 10pt; --cols: 12; --gutter: 5mm; --pad: 0; }
+    nav.primary, .toggle, footer, .badge, .actions, .teasers-sec { display: none !important; }
+    header.top { border-bottom-width: 1px; padding-top: 0; }
+    .hero { padding: 6mm 0 6mm; }
+    .hero h1 { font-size: 40pt; }
+    .hero h1 span { display: inline; }
+    .portrait { display: none !important; }
+    section.grid { padding-bottom: 6mm; break-inside: avoid-page; }
+    .row { break-inside: avoid; }
+    a { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top grid">
+    <a class="mark" href="#">Sam Carter</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="#" aria-current="page">Home</a>
+      <a href="#">Blog</a>
+      <a href="#">Portfolio</a>
+      <a href="#">Courses</a>
+      <a href="#">Library</a>
+    </nav>
+    <button class="toggle" type="button" id="theme" aria-label="Toggle dark mode">Dark</button>
+  </header>
+
+  <main>
+    <div class="hero grid">
+      <h1><span>Sam</span><span>Carter</span></h1>
+      <p class="role">SDET ·<br>AI QA Engineer</p>
+      <p class="summary">I help product teams ship software they can trust. I design test strategies, build automation frameworks that developers actually run, and test AI features where the output is never the same twice. Available for contract work, remote.</p>
+      <div class="side">
+        <div class="portrait" role="img" aria-label="Portrait placeholder">SC</div>
+        <p class="avail"><span class="dot" aria-hidden="true"></span><b>Available for contracts from February 2027</b><span class="sub">Remote · UTC+5</span></p>
+        <ul class="actions">
+          <li><a href="mailto:sam@example.com">Email</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><button type="button" onclick="window.print()">Download CV</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="grid">
+      <h2 class="lbl"><span class="n">01</span>How I can help</h2>
+      <div class="content">
+        <ul class="services">
+          <li><h3>Test automation from zero</h3><p>API and UI frameworks in Python or TypeScript, wired into CI.</p></li>
+          <li><h3>Testing AI features</h3><p>Evaluation sets, LLM-as-judge checks, regression suites for prompts and agents.</p></li>
+          <li><h3>QA strategy for a release</h3><p>Risk-based test plans, exploratory sessions, clear go/no-go reporting.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid">
+      <h2 class="lbl"><span class="n">02</span>Experience</h2>
+      <div class="content">
+        <article class="row">
+          <div class="period">2022 – present<small>Full-time</small></div>
+          <div class="main">
+            <h3>Senior SDET</h3>
+            <p class="org">Security software company (zero-trust platform)</p>
+            <ul>
+              <li>Built and maintain the Python API test framework used by the whole team (pytest, parallel runs).</li>
+              <li>Designed risk-based test plans for licensing, RBAC and update flows.</li>
+              <li>Introduced AI-assisted test design and review workflows for the QA team.</li>
+            </ul>
+            <p class="tech">Python, pytest, Playwright, GitLab CI, Proxmox, Jira/Xray</p>
+          </div>
+        </article>
+        <article class="row">
+          <div class="period">2019 – 2022<small>Contract</small></div>
+          <div class="main">
+            <h3>QA Automation Engineer</h3>
+            <p class="org">Fintech startup</p>
+            <ul>
+              <li>Replaced a manual regression checklist with an automated suite that ran on every merge request.</li>
+              <li>Set up contract tests between mobile app and backend.</li>
+            </ul>
+            <p class="tech">TypeScript, Cypress, Postman/Newman, GitHub Actions</p>
+          </div>
+        </article>
+        <article class="row">
+          <div class="period">2017 – 2019<small>Full-time</small></div>
+          <div class="main">
+            <h3>QA Engineer</h3>
+            <p class="org">E-commerce agency</p>
+            <ul>
+              <li>Tested web shops for a dozen clients; wrote the agency’s first test plan template.</li>
+            </ul>
+            <p class="tech">Selenium, Java, TestRail</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid">
+      <h2 class="lbl"><span class="n">03</span>Skills</h2>
+      <div class="content">
+        <dl class="kv">
+          <div><dt>Test automation</dt><dd>Python, pytest, TypeScript, Playwright, Cypress, Selenium</dd></div>
+          <div><dt>API &amp; contracts</dt><dd>REST, OpenAPI, Postman, Pact</dd></div>
+          <div><dt>AI quality</dt><dd>LLM evaluation, prompt regression testing, RAG testing</dd></div>
+          <div><dt>CI/CD &amp; infra</dt><dd>GitLab CI, GitHub Actions, Docker, AWS, Proxmox</dd></div>
+          <div><dt>Practice</dt><dd>Risk-based testing, exploratory testing, test design techniques</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="grid">
+      <h2 class="lbl"><span class="n">04</span>Certifications</h2>
+      <div class="content">
+        <ul class="list3">
+          <li><span class="yr">2024</span><span class="what">ISTQB Certified Tester, Advanced Level Technical Test Analyst<small>ISTQB</small></span><a class="act" href="#">Verify</a></li>
+          <li><span class="yr">2025</span><span class="what">AWS Certified Cloud Practitioner<small>Amazon Web Services</small></span><a class="act" href="#">Verify</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid">
+      <h2 class="lbl"><span class="n">05</span>Education</h2>
+      <div class="content">
+        <ul class="list3">
+          <li><span class="yr">2013 – 2017</span><span class="what">BSc Computer Science<small>Sample University</small></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid teasers-sec">
+      <h2 class="lbl"><span class="n">06</span>Elsewhere</h2>
+      <div class="content">
+        <ul class="teasers">
+          <li><span class="k">Blog</span><a class="t" href="#">Testing an LLM feature when there is no single right answer</a> <span class="m">8 min read</span></li>
+          <li><span class="k">Project</span><a class="t" href="#">pytest-api-kit</a> <span class="m">A starter framework for API tests with parallel runs</span></li>
+          <li><span class="k">Course</span><a class="t" href="#">Practical API test automation with Python</a> <span class="m">12 lessons</span></li>
+          <li><span class="k">Reading</span><span class="t">Lessons Learned in Software Testing</span> <span class="m">Kaner, Bach, Pettichord</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="grid">
+    <span class="f1">Sam Carter</span>
+    <div class="f2">
+      <a href="mailto:sam@example.com">sam@example.com</a>
+      <a href="#">linkedin.com/in/samcarter</a>
+      <a href="#">github.com/samcarter</a>
+    </div>
+    <span class="f3">© 2026</span>
+  </footer>
+</div>
+
+<a class="badge" href="index.html">Direction B — Swiss Grid · sample content</a>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('theme');
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : mq.matches; }
+    function label() { btn.textContent = isDark() ? 'Light' : 'Dark'; }
+    btn.addEventListener('click', function () { root.setAttribute('data-theme', isDark() ? 'light' : 'dark'); label(); });
+    mq.addEventListener('change', label);
+    label();
+  })();
+</script>
+</body>
+</html>

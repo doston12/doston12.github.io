@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design directions — Round 1</title>
+<title>Design directions</title>
 <style>
   :root { --bg:#f4f4f2; --ink:#1a1a1a; --muted:#666; --line:#ddd; --card:#fff; --accent:#1a1a1a; }
   @media (prefers-color-scheme: dark) { :root { --bg:#141414; --ink:#eee; --muted:#999; --line:#333; --card:#1d1d1d; --accent:#eee; } }
@@ -16,6 +16,7 @@
   .controls button { font:inherit; font-size:13px; padding:6px 12px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:6px; cursor:pointer; }
   .controls button[aria-pressed="true"] { background:var(--accent); color:var(--bg); border-color:var(--accent); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap:24px; padding:24px 32px 48px; }
+  .round { margin:24px 32px 0; font-size:15px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
   figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
   .frame { position:relative; height:520px; overflow:hidden; background:#fff; }
   .frame iframe { border:0; transform-origin:0 0; pointer-events:none; }
@@ -28,14 +29,21 @@
 <body>
 <header>
   <div>
-    <h1>Round 1 — six directions for the CV home page</h1>
-    <p>Same sample content in each. Open one to scroll it, try the theme toggle, and resize the window.</p>
+    <h1>Design directions for the CV home page</h1>
+    <p>Newest round first. Same sample content in each. Open one to scroll it, try the theme toggle, and resize the window.</p>
   </div>
   <div class="controls" role="group" aria-label="Preview width">
     <button data-w="1440" aria-pressed="true">Desktop</button>
     <button data-w="390" aria-pressed="false">Mobile</button>
   </div>
 </header>
+<h2 class="round">Final — the chosen design</h2>
+<main class="grid" id="gridF"></main>
+<h2 class="round">Round 3 — richer, from your two reference sites</h2>
+<main class="grid" id="grid3"></main>
+<h2 class="round">Round 2 — hybrids on the left panel</h2>
+<main class="grid" id="grid2"></main>
+<h2 class="round">Round 1</h2>
 <main class="grid" id="grid"></main>
 <script>
 const D=[["a-editorial.html","A — Editorial","Typeset printed CV, serif, warm paper, single column"],
@@ -44,6 +52,17 @@ const D=[["a-editorial.html","A — Editorial","Typeset printed CV, serif, warm 
 ["d-sidebar.html","D — Sidebar profile","Fixed identity panel left, timeline scrolls right, teal on stone"],
 ["e-testreport.html","E — Test report","Monospace test-run report, dark first, restrained"],
 ["f-consultant.html","F — Consultant","Client-first: services and engagement types lead, calm navy"]];
+const D2=[["g-sidebar-report.html","G — Sidebar × Report","E's coding style throughout; panel as a file-tree sidebar, dark first"],
+["h-sidebar-editorial.html","H — Sidebar × Editorial","A's calm serif on warm paper, with code accents for dates and labels"],
+["i-split.html","I — Split","Always-dark code panel beside a light, calm reading page"],
+["j-sidebar-minimal.html","J — Minimal mono","Everything in one monospace face, like a well-kept README"]];
+const card=([f,n,s])=>`<figure><div class="frame"><iframe src="${f}" loading="lazy" title="${n}"></iframe></div><figcaption><div><b>${n}</b><span>${s}</span></div><a href="${f}">Open full page →</a></figcaption></figure>`;
+document.getElementById('grid2').innerHTML=D2.map(card).join('');
+document.getElementById('gridF').innerHTML=card(["final.html","Final","K as base + Melski intro, I's navigation, AWS-style light mode, compact projects, Who I am"]);
+const D3=[["k-sidebar-spec.html","K — Sidebar × Spec","Melski's sidebar in Eduard's black-and-orange, live test panel in the hero"],
+["l-terminal-top.html","L — Terminal, top nav","Closest to Eduard, calmer: numbered top nav, huge condensed titles"],
+["m-navy-casestudy.html","M — Navy case study","Closest to Melski, upgraded: navy and teal, glow hero card, case-study projects"]];
+document.getElementById('grid3').innerHTML=D3.map(card).join('');
 const g=document.getElementById('grid');let W=1440;
 g.innerHTML=D.map(([f,n,s])=>`<figure><div class="frame"><iframe src="${f}" loading="lazy" title="${n}"></iframe></div><figcaption><div><b>${n}</b><span>${s}</span></div><a href="${f}">Open full page →</a></figcaption></figure>`).join('');
 function fit(){document.querySelectorAll('.frame').forEach(fr=>{const i=fr.querySelector('iframe');const s=Math.min(1,fr.clientWidth/W);i.style.width=W+'px';i.style.height=(520/s)+'px';i.style.transform=`scale(${s})`;if(W<600){i.style.marginLeft=((fr.clientWidth-W*s)/2)+'px'}else i.style.marginLeft=0;});}

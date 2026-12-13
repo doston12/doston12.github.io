@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { items: CollectionEntry<'education'>[] }
+const { items } = Astro.props;
+---
+<ul class="education">
+  {items.map(({ data }) => (
+    <li class="education__item">
+      <span class="education__qualification">{data.qualification}</span>
+      <span class="education__meta">{data.institution} · {data.start}{data.end && ` – ${data.end}`}</span>
+    </li>
+  ))}
+</ul>
