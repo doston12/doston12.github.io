@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Carter — SDET · AI QA Engineer</title>
+<style>
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* light = paper report */
+  --bg: #fbfaf6;
+  --bg-raised: #f3f1ea;
+  --ink: #1a1d22;
+  --ink-soft: #3a3f47;
+  --muted: #646a73;
+  --faint: #8a8f97;
+  --rule: #e2dfd5;
+  --rule-strong: #cfcbbf;
+  --ok: #1d7444;
+  --ok-bg: #e3f0e6;
+  --accent: #94650f;
+  --link: #1a1d22;
+  --sel: #f1e2bd;
+
+  --gutter: 4.75rem;
+  --measure: 66ch;
+  --mono-size: 0.8125rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1014;
+    --bg-raised: #14171c;
+    --ink: #e4e2dc;
+    --ink-soft: #c4c3be;
+    --muted: #949aa3;
+    --faint: #6e747d;
+    --rule: #20242b;
+    --rule-strong: #2d323a;
+    --ok: #7cc79a;
+    --ok-bg: #15241b;
+    --accent: #d6a75a;
+    --link: #e4e2dc;
+    --sel: #3a3120;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1014;
+  --bg-raised: #14171c;
+  --ink: #e4e2dc;
+  --ink-soft: #c4c3be;
+  --muted: #949aa3;
+  --faint: #6e747d;
+  --rule: #20242b;
+  --rule-strong: #2d323a;
+  --ok: #7cc79a;
+  --ok-bg: #15241b;
+  --accent: #d6a75a;
+  --link: #e4e2dc;
+  --sel: #3a3120;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--sel); }
+a { color: var(--link); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.mono { font-family: var(--font-mono); }
+
+.wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---------- header ---------- */
+.site-head { border-bottom: 1px solid var(--rule); }
+.site-head .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 3.5rem; flex-wrap: wrap; padding-top: .5rem; padding-bottom: .5rem; }
+.mark { font: 500 var(--mono-size)/1 var(--font-mono); color: var(--ink); text-decoration: none; letter-spacing: 0; }
+.mark span { color: var(--faint); }
+.nav { display: flex; gap: 1.25rem; margin-left: auto; font: 400 var(--mono-size)/1 var(--font-mono); flex-wrap: wrap; }
+.nav a { color: var(--muted); text-decoration: none; padding: .35rem 0; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--accent); }
+.toggle {
+  font: 400 .75rem/1 var(--font-mono); color: var(--muted);
+  background: transparent; border: 1px solid var(--rule-strong); border-radius: 3px;
+  padding: .45rem .6rem; cursor: pointer;
+}
+.toggle:hover { color: var(--ink); border-color: var(--muted); }
+
+/* ---------- gutter rows ---------- */
+.row { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); column-gap: 1.25rem; }
+.ln {
+  font: 400 .75rem/1.6 var(--font-mono); color: var(--faint);
+  text-align: right; padding-right: 1rem; border-right: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums; padding-top: .2rem;
+}
+.ln b { display: block; font-weight: 400; color: var(--muted); }
+.body { min-width: 0; max-width: var(--measure); }
+
+/* ---------- summary ---------- */
+.summary { padding: 4rem 0 3rem; }
+.summary .ln { padding-top: .9rem; }
+.kicker { font: 400 .75rem/1.4 var(--font-mono); color: var(--muted); letter-spacing: .02em; margin: 0 0 1.5rem; }
+.kicker .sep { color: var(--faint); padding: 0 .4em; }
+h1 {
+  font: 600 clamp(2.125rem, 5.2vw, 3.25rem)/1.05 var(--font-mono);
+  letter-spacing: -0.035em; margin: 0;
+}
+.role { font: 400 1rem/1.4 var(--font-mono); color: var(--accent); margin: .75rem 0 0; letter-spacing: -.005em; }
+.lede { font-size: 1.1875rem; line-height: 1.6; color: var(--ink-soft); margin: 1.75rem 0 0; max-width: 60ch; }
+
+.suite {
+  margin: 2.25rem 0 0; padding: 1rem 1.25rem; border: 1px solid var(--rule);
+  border-left: 2px solid var(--ok); background: var(--bg-raised); border-radius: 0 3px 3px 0;
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1.5rem;
+  font: 400 var(--mono-size)/1.6 var(--font-mono);
+}
+.suite dt { color: var(--faint); }
+.suite dd { margin: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
+.status { color: var(--ok); }
+.status::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); margin-right: .55rem; vertical-align: .05em; }
+.suite .note { font-family: var(--font-sans); font-size: .875rem; color: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1.75rem; }
+.btn {
+  font: 500 var(--mono-size)/1 var(--font-mono); text-decoration: none; color: var(--ink);
+  border: 1px solid var(--rule-strong); border-radius: 3px; padding: .7rem .95rem;
+  background: transparent; cursor: pointer; display: inline-flex; gap: .5rem; align-items: center;
+}
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:hover { opacity: .88; }
+.btn .k { color: var(--faint); }
+.btn.primary .k { color: inherit; opacity: .6; }
+
+/* ---------- sections ---------- */
+section.block { padding: 2.75rem 0 1rem; border-top: 1px solid var(--rule); }
+h2 {
+  font: 500 .9375rem/1.4 var(--font-mono); margin: 0 0 1.75rem; color: var(--ink);
+  letter-spacing: 0;
+}
+h2 .tri { color: var(--accent); margin-right: .5rem; }
+h2 .n { color: var(--faint); }
+
+.item { padding-bottom: 2.25rem; }
+.item:last-child { padding-bottom: 1.75rem; }
+h3 { font: 600 1.1875rem/1.35 var(--font-sans); margin: 0; letter-spacing: -.012em; }
+.meta { font: 400 var(--mono-size)/1.6 var(--font-mono); color: var(--muted); margin: .3rem 0 0; }
+.meta .sep { color: var(--faint); padding: 0 .45em; }
+.meta .tag { color: var(--accent); }
+p { margin: 0; }
+.desc { color: var(--ink-soft); margin-top: .4rem; }
+
+ul.checks { list-style: none; padding: 0; margin: .9rem 0 0; }
+ul.checks li { position: relative; padding-left: 1.6rem; margin: .4rem 0; color: var(--ink-soft); }
+ul.checks li::before {
+  content: "✓"; position: absolute; left: 0; top: 0;
+  font: 400 .8125rem/1.95 var(--font-mono); color: var(--ok); opacity: .85;
+}
+.tech { font: 400 var(--mono-size)/1.6 var(--font-mono); color: var(--muted); margin-top: .9rem; }
+.tech span { color: var(--faint); margin-right: .75rem; }
+
+/* services */
+.svc h3 { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
+
+/* key/value lists */
+.kv { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .75rem 1.5rem; margin: 0 0 2rem; }
+.kv dt { font: 400 var(--mono-size)/1.9 var(--font-mono); color: var(--muted); }
+.kv dd { margin: 0; color: var(--ink-soft); }
+.kv dd em { font-style: normal; color: var(--muted); }
+
+.cert { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; flex-wrap: wrap; padding: 0 0 1.5rem; }
+.cert:last-child { padding-bottom: 2rem; }
+.cert h3 { font-size: 1.0625rem; font-weight: 500; }
+.verify { font: 400 var(--mono-size)/1 var(--font-mono); white-space: nowrap; }
+
+/* ---------- footer ---------- */
+.site-foot { border-top: 1px solid var(--rule); margin-top: 2rem; padding: 2rem 0 5rem; }
+.site-foot .row { font: 400 var(--mono-size)/1.8 var(--font-mono); color: var(--muted); }
+.site-foot .ln { border-right: 0; }
+.site-foot a { color: var(--ink-soft); }
+.site-foot .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+
+.badge {
+  position: fixed; left: .75rem; bottom: .75rem; z-index: 10;
+  font: 400 .6875rem/1 var(--font-mono); color: var(--muted); text-decoration: none;
+  background: var(--bg-raised); border: 1px solid var(--rule-strong); border-radius: 3px; padding: .45rem .6rem;
+}
+.badge:hover { color: var(--ink); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 640px) {
+  :root { --gutter: 2.75rem; }
+  body { font-size: 16.5px; }
+  .wrap { padding: 0 1.125rem; }
+  .row { column-gap: .875rem; }
+  .ln { padding-right: .625rem; font-size: .6875rem; }
+  .nav { margin-left: 0; order: 3; width: 100%; gap: 1rem; padding-bottom: .25rem; }
+  .toggle { margin-left: auto; }
+  .summary { padding: 2.5rem 0 2.25rem; }
+  .lede { font-size: 1.0625rem; }
+  .suite { grid-template-columns: 1fr; gap: 0; padding: .9rem 1rem; }
+  .suite dt { margin-top: .5rem; }
+  .suite dt:first-child { margin-top: 0; }
+  .kv { grid-template-columns: 1fr; gap: 0; }
+  .kv dt { margin-top: .9rem; line-height: 1.5; }
+  .kv dt:first-child { margin-top: 0; }
+}
+
+@media print {
+  :root, :root[data-theme] {
+    --bg: #fff; --bg-raised: #fff; --ink: #000; --ink-soft: #222; --muted: #444; --faint: #666;
+    --rule: #ddd; --rule-strong: #bbb; --ok: #1d7444; --accent: #7a520a; --link: #000;
+  }
+  body { font-size: 10.5pt; }
+  .site-head, .toggle, .site-foot, .badge, .actions { display: none !important; }
+  .summary { padding: 0 0 1.25rem; }
+  section.block { padding-top: 1.25rem; break-inside: auto; }
+  .item, .cert { break-inside: avoid; }
+  a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="#">sam-carter<span>/cv</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#" aria-current="page">cv</a>
+      <a href="#">blog</a>
+      <a href="#">portfolio</a>
+      <a href="#">courses</a>
+      <a href="#">library</a>
+    </nav>
+    <button class="toggle" id="theme" type="button" aria-label="Toggle colour theme">theme: auto</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="summary row" aria-label="Summary">
+    <div class="ln" aria-hidden="true"><b>cv</b>v27</div>
+    <div class="body">
+      <p class="kicker">report<span class="sep">/</span>curriculum vitae<span class="sep">/</span>last updated 2026-12</p>
+      <h1>Sam Carter</h1>
+      <p class="role">SDET · AI QA Engineer</p>
+      <p class="lede">I help product teams ship software they can trust. I design test strategies, build automation frameworks that developers actually run, and test AI features where the output is never the same twice. Available for contract work, remote.</p>
+
+      <dl class="suite">
+        <dt>status:</dt>
+        <dd><span class="status">available · from 2027-02</span></dd>
+        <dt>scope:</dt>
+        <dd>contract · remote · UTC+5</dd>
+        <dt>note:</dt>
+        <dd class="note">Available for contracts from February 2027 · Remote · UTC+5</dd>
+      </dl>
+
+      <div class="actions">
+        <a class="btn primary" href="mailto:sam@example.com"><span class="k">→</span>email</a>
+        <a class="btn" href="https://linkedin.com/in/samcarter"><span class="k">in</span>linkedin</a>
+        <button class="btn" type="button" onclick="window.print()"><span class="k">↓</span>download cv</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-help">
+    <div class="row"><div class="ln" aria-hidden="true"></div><h2 id="h-help" class="body"><span class="tri">▸</span>how I can help <span class="n">(3)</span></h2></div>
+
+    <div class="row item svc">
+      <div class="ln" aria-hidden="true">01</div>
+      <div class="body">
+        <h3>Test automation from zero</h3>
+        <p class="desc">API and UI frameworks in Python or TypeScript, wired into CI.</p>
+      </div>
+    </div>
+    <div class="row item svc">
+      <div class="ln" aria-hidden="true">02</div>
+      <div class="body">
+        <h3>Testing AI features</h3>
+        <p class="desc">Evaluation sets, LLM-as-judge checks, regression suites for prompts and agents.</p>
+      </div>
+    </div>
+    <div class="row item svc">
+      <div class="ln" aria-hidden="true">03</div>
+      <div class="body">
+        <h3>QA strategy for a release</h3>
+        <p class="desc">Risk-based test plans, exploratory sessions, clear go/no-go reporting.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-exp">
+    <div class="row"><div class="ln" aria-hidden="true"></div><h2 id="h-exp" class="body"><span class="tri">▸</span>experience <span class="n">(3)</span></h2></div>
+
+    <article class="row item">
+      <div class="ln" aria-hidden="true"><b>now</b>2022</div>
+      <div class="body">
+        <h3>Senior SDET</h3>
+        <p class="meta">Security software company (zero-trust platform)<span class="sep">·</span>2022 – present<span class="sep">·</span><span class="tag">full-time</span></p>
+        <ul class="checks">
+          <li>Built and maintain the Python API test framework used by the whole team (pytest, parallel runs).</li>
+          <li>Designed risk-based test plans for licensing, RBAC and update flows.</li>
+          <li>Introduced AI-assisted test design and review workflows for the QA team.</li>
+        </ul>
+        <p class="tech"><span>tech</span>Python, pytest, Playwright, GitLab CI, Proxmox, Jira/Xray</p>
+      </div>
+    </article>
+
+    <article class="row item">
+      <div class="ln" aria-hidden="true"><b>2022</b>2019</div>
+      <div class="body">
+        <h3>QA Automation Engineer</h3>
+        <p class="meta">Fintech startup<span class="sep">·</span>2019 – 2022<span class="sep">·</span><span class="tag">contract</span></p>
+        <ul class="checks">
+          <li>Replaced a manual regression checklist with an automated suite that ran on every merge request.</li>
+          <li>Set up contract tests between mobile app and backend.</li>
+        </ul>
+        <p class="tech"><span>tech</span>TypeScript, Cypress, Postman/Newman, GitHub Actions</p>
+      </div>
+    </article>
+
+    <article class="row item">
+      <div class="ln" aria-hidden="true"><b>2019</b>2017</div>
+      <div class="body">
+        <h3>QA Engineer</h3>
+        <p class="meta">E-commerce agency<span class="sep">·</span>2017 – 2019<span class="sep">·</span><span class="tag">full-time</span></p>
+        <ul class="checks">
+          <li>Tested web shops for a dozen clients; wrote the agency's first test plan template.</li>
+        </ul>
+        <p class="tech"><span>tech</span>Selenium, Java, TestRail</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="block" aria-labelledby="h-skills">
+    <div class="row"><div class="ln" aria-hidden="true"></div><h2 id="h-skills" class="body"><span class="tri">▸</span>skills <span class="n">(5)</span></h2></div>
+    <div class="row">
+      <div class="ln" aria-hidden="true"></div>
+      <dl class="kv body">
+        <dt>test automation</dt><dd>Python, pytest, TypeScript, Playwright, Cypress, Selenium</dd>
+        <dt>api &amp; contracts</dt><dd>REST, OpenAPI, Postman, Pact</dd>
+        <dt>ai quality</dt><dd>LLM evaluation, prompt regression testing, RAG testing</dd>
+        <dt>ci/cd &amp; infra</dt><dd>GitLab CI, GitHub Actions, Docker, AWS, Proxmox</dd>
+        <dt>practice</dt><dd>risk-based testing, exploratory testing, test design techniques</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-certs">
+    <div class="row"><div class="ln" aria-hidden="true"></div><h2 id="h-certs" class="body"><span class="tri">▸</span>certifications <span class="n">(2)</span></h2></div>
+    <div class="row">
+      <div class="ln" aria-hidden="true">2024</div>
+      <div class="body cert">
+        <div>
+          <h3>ISTQB Certified Tester, Advanced Level Technical Test Analyst</h3>
+          <p class="meta">ISTQB<span class="sep">·</span>2024</p>
+        </div>
+        <a class="verify" href="#">verify ↗</a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="ln" aria-hidden="true">2025</div>
+      <div class="body cert">
+        <div>
+          <h3>AWS Certified Cloud Practitioner</h3>
+          <p class="meta">Amazon Web Services<span class="sep">·</span>2025</p>
+        </div>
+        <a class="verify" href="#">verify ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-edu">
+    <div class="row"><div class="ln" aria-hidden="true"></div><h2 id="h-edu" class="body"><span class="tri">▸</span>education <span class="n">(1)</span></h2></div>
+    <div class="row item">
+      <div class="ln" aria-hidden="true"><b>2017</b>2013</div>
+      <div class="body">
+        <h3>BSc Computer Science</h3>
+        <p class="meta">Sample University<span class="sep">·</span>2013 – 2017</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-more">
+    <div class="row"><div class="ln" aria-hidden="true"></div><h2 id="h-more" class="body"><span class="tri">▸</span>elsewhere on this site <span class="n">(4)</span></h2></div>
+    <div class="row">
+      <div class="ln" aria-hidden="true"></div>
+      <dl class="kv body">
+        <dt>latest post</dt><dd><a href="#">Testing an LLM feature when there is no single right answer</a> <em>— 8 min read</em></dd>
+        <dt>project</dt><dd><a href="#">pytest-api-kit</a> <em>— a starter framework for API tests with parallel runs</em></dd>
+        <dt>course</dt><dd><a href="#">Practical API test automation with Python</a> <em>— 12 lessons</em></dd>
+        <dt>reading</dt><dd><a href="#">Lessons Learned in Software Testing</a> <em>— Kaner, Bach, Pettichord</em></dd>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap row">
+    <div class="ln" aria-hidden="true">eof</div>
+    <div class="body">
+      <div class="links">
+        <a href="mailto:sam@example.com">sam@example.com</a>
+        <a href="https://linkedin.com/in/samcarter">linkedin.com/in/samcarter</a>
+        <a href="https://github.com/samcarter">github.com/samcarter</a>
+      </div>
+      <div>© 2026 Sam Carter</div>
+    </div>
+  </div>
+</footer>
+
+<a class="badge" href="index.html">Direction E — Test report · sample content</a>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function current() { return root.dataset.theme || (mq.matches ? 'dark' : 'light'); }
+  function label() { btn.textContent = 'theme: ' + current(); }
+  btn.addEventListener('click', function () {
+    root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+    label();
+  });
+  mq.addEventListener('change', label);
+  label();
+})();
+</script>
+</body>
+</html>
