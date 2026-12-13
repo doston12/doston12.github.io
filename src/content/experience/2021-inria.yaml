@@ -1,0 +1,8 @@
+role: "Software Engineer Intern"
+organisation: "INRIA"
+location: "Nancy, France"
+start: "2021-03"
+end: "2021-07"
+engagement: "internship"
+outcomes: ["Extended PlusCal tooling to support formal verification of distributed algorithms.", "Analysed distributed and concurrent algorithms with TLA+ for my master's thesis research, awarded best thesis of the year."]
+technologies: ["Java", "TLA+", "PlusCal"]

@@ -40,10 +40,10 @@ export function unsourcedClaims(outcomes: string[], evidence: string[] | undefin
   return problems;
 }
 
-/** "YYYY-MM" or "present" → comparable number (present = +∞). */
+/** "YYYY-MM", "YYYY" or "present" → comparable number (present = +∞; a bare year counts as January). */
 export function monthValue(value: string): number {
   if (value === 'present') return Number.POSITIVE_INFINITY;
-  const [year, month] = value.split('-').map(Number);
+  const [year, month = 1] = value.split('-').map(Number);
   return year * 12 + (month - 1);
 }
 

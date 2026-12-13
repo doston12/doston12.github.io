@@ -1,0 +1,4 @@
+area: "Test automation"
+order: 3
+wide: false
+skills: ["Python", "pytest", "Playwright", "Selenium", "behave", "Java"]

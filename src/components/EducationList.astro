@@ -3,11 +3,18 @@ import type { CollectionEntry } from 'astro:content';
 interface Props { items: CollectionEntry<'education'>[] }
 const { items } = Astro.props;
 ---
-<ul class="education">
-  {items.map(({ data }) => (
-    <li class="education__item">
-      <span class="education__qualification">{data.qualification}</span>
-      <span class="education__meta">{data.institution} · {data.start}{data.end && ` – ${data.end}`}</span>
-    </li>
-  ))}
-</ul>
+{items.map(({ data }) =>
+  data.parts ? (
+    <div class="edu multi rv" data-testid="education">
+      <b>{data.qualification}</b>
+      <div class="unis">
+        {data.programme && <span class="prog">{data.programme}</span>}
+        {data.parts.map((part) => <p><span>{part.label} · {part.institution}</span><span class="yr">{part.start} — {part.end}</span></p>)}
+      </div>
+    </div>
+  ) : (
+    <div class="edu rv" data-testid="education">
+      <b>{data.qualification}</b><span>{data.institution}</span><span class="yr">{data.start}{data.end && ` — ${data.end}`}</span>
+    </div>
+  ),
+)}

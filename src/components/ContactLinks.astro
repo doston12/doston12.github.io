@@ -1,33 +1,29 @@
 ---
-/** Email (obfuscated, FR-012) + LinkedIn (+ GitHub). No contact form (FR-011). */
+/**
+ * Email (obfuscated in the HTML, FR-012; assembled and click-to-copy with JS) + LinkedIn, GitHub, Medium.
+ * No contact form (FR-011).
+ */
 import { encodeEmail } from '../lib/content';
 import { getProfile } from '../lib/collections';
-interface Props { variant?: 'hero' | 'footer'; showPrint?: boolean }
-const { variant = 'hero', showPrint = false } = Astro.props;
+interface Props { variant?: 'hero' | 'footer' }
+const { variant = 'footer' } = Astro.props;
 const { data } = await getProfile();
 const [user, domain] = data.email.split('@');
+const links = [
+  { href: data.linkedin, label: 'LinkedIn', testid: 'linkedin-link' },
+  data.github && { href: data.github, label: 'GitHub', testid: 'github-link' },
+  data.medium && { href: data.medium, label: 'Medium', testid: 'medium-link' },
+].filter(Boolean) as { href: string; label: string; testid: string }[];
 ---
 <ul class:list={['contact-links', `contact-links--${variant}`]} data-testid={`contact-${variant}`}>
   <li class="contact-links__item">
     <a class="contact-links__email" href="#contact" data-email={encodeEmail(data.email)} data-testid="email-link">
-      <span class="contact-links__email-text">{user} [at] {domain}</span>
+      <span class="contact-links__email-text" data-email-text>{user} [at] {domain}</span>
     </a>
-    <button type="button" class="contact-links__copy" data-copy-email hidden>Copy email</button>
   </li>
-  <li class="contact-links__item">
-    <a href={data.linkedin} target="_blank" rel="noopener noreferrer" data-testid="linkedin-link">LinkedIn</a>
-  </li>
-  {data.github && (
+  {links.map((l) => (
     <li class="contact-links__item">
-      <a href={data.github} target="_blank" rel="noopener noreferrer" data-testid="github-link">GitHub</a>
+      <a href={l.href} target="_blank" rel="noopener noreferrer" data-testid={l.testid}>{l.label}</a>
     </li>
-  )}
-  {showPrint && (
-    <li class="contact-links__item contact-links__print">
-      <button type="button" data-print hidden>Print / save as PDF</button>
-    </li>
-  )}
+  ))}
 </ul>
-<script>
-  import '../scripts/contact';
-</script>

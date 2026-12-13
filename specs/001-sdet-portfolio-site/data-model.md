@@ -10,17 +10,27 @@ derived from its file name (slug).
 | Field | Type | Required | Rules |
 |---|---|---|---|
 | name | string | yes | |
-| headline | string | yes | e.g. "SDET · AI QA Engineer"; ≤ 80 chars |
-| summary | string | yes | 2–3 sentences, ≤ 400 chars |
+| role | string | yes | short role under the name in the sidebar, e.g. "SDET · AI QA Engineer"; ≤ 60 chars |
+| headline | string | yes | hero headline (the home page h1); ≤ 80 chars |
+| summary | string | yes | 1–2 sentences, ≤ 400 chars; used as the meta description |
+| intro | string[] | yes | 1–3 hero paragraphs, ≤ 600 chars each |
 | availability.status | enum `available` \| `limited` \| `unavailable` | yes | |
 | availability.note | string | no | e.g. "Open to contracts from February 2027" |
 | location | string | yes | city/country or "Remote" |
-| timezone | string | no | e.g. "UTC+5" |
+| workMode | string | no | e.g. "Remote/Hybrid" |
+| engagementTypes | string | no | e.g. "Contract · Full-time" |
+| timezone | string | no | e.g. "UTC+0" |
+| rightToWork | string | no | e.g. "Stamp 4 · no sponsorship needed" |
+| experienceYears | string | no | e.g. "5+ years" |
 | email | email | yes | rendered obfuscated only |
 | linkedin | URL | yes | must be a linkedin.com URL |
 | github | URL | no | |
+| medium | URL | no | |
 | photo | image | no | `photoAlt` recommended |
-| services | {title, description}[] | no | ≤ 4; "How I can help" section (added from design brief) |
+| highlights | string[] | no | tags under the hero facts |
+| tools | string[] | no | names in the scrolling tool belt |
+| services | {tag, icon, title, description}[] | no | ≤ 4; "What I do" section; `icon` is `spark` \| `terminal` \| `target` \| `flag`; description ≤ 320 chars |
+| servicesNote | string | no | one line beside the "What I do" title |
 
 ## Experience (`src/content/experience/*.yaml`)
 
@@ -30,10 +40,10 @@ derived from its file name (slug).
 | organisation | string | yes | real name or generic description |
 | confidential | boolean | no (default false) | when true, `organisation` must not be a URL and `url` must be absent |
 | url | URL | no | |
-| location | string | yes | or "Remote" |
-| start | `YYYY-MM` | yes | |
-| end | `YYYY-MM` \| `present` | yes | end ≥ start |
-| engagement | enum `employee` \| `contract` \| `freelance` | yes | |
+| location | string | no | or "Remote" |
+| start | `YYYY-MM` \| `YYYY` | yes | a bare year is shown as just the year |
+| end | `YYYY-MM` \| `YYYY` \| `present` | yes | end ≥ start |
+| engagement | enum `employee` \| `contract` \| `freelance` \| `internship` | yes | a badge is shown for everything except `employee` |
 | summary | string | no | one line |
 | outcomes | string[] | yes | 2–8 items; numeric claims (`\d+%`, `\d+x`) rejected unless `evidence` present |
 | technologies | string[] | no | |
@@ -46,7 +56,8 @@ Ordering: by `start` descending.
 | Field | Type | Required | Rules |
 |---|---|---|---|
 | area | string | yes | e.g. "API testing" |
-| order | int | yes | display order |
+| order | int | yes | display order (groups are lettered A, B, C… in this order) |
+| wide | boolean | no (default false) | wide groups take half a row instead of a third |
 | skills | string[] | yes | plain names only; schema is `.strict()` so level/percent fields are rejected |
 
 ## Certification (`src/content/certifications/*.yaml`)
@@ -55,9 +66,12 @@ Ordering: by `start` descending.
 |---|---|---|---|
 | name | string | yes | |
 | issuer | string | yes | |
-| date | date | yes | |
+| level | string | no | e.g. "Advanced Level" |
+| seal | string | yes | ≤ 4 chars shown in the badge, e.g. "TTA" |
+| date | date | no | the year is shown when set |
 | expires | date | no | |
 | verifyUrl | URL | no | strongly recommended |
+| order | int | no | display order |
 
 ## Education (`src/content/education/*.yaml`)
 
@@ -67,6 +81,10 @@ Ordering: by `start` descending.
 | qualification | string | yes |
 | start | `YYYY` | yes |
 | end | `YYYY` | no |
+| programme | string | no |
+| parts | {label, institution, start, end}[] | no |
+
+`parts` is for joint degrees: one line per university and year, e.g. an Erasmus Mundus master's.
 
 ## Topic (`src/content/topics/*.yaml`)
 
@@ -96,13 +114,15 @@ Derived: `readingTime` (words / 220, rounded up).
 | Field | Type | Required | Rules |
 |---|---|---|---|
 | name | string | yes | |
-| tagline | string | yes | ≤ 120 chars |
+| tagline | string | yes | ≤ 200 chars |
 | technologies | string[] | yes | ≥ 1 |
 | status | enum `active` \| `maintained` \| `archived` | yes | |
 | role | string | yes | e.g. "Author", "Maintainer", "Contributor" |
 | links.repo / links.docs / links.demo | URL | no | at least one link required |
 | order | int | no | featured ordering |
 | featured | boolean | no | shown on home page teaser |
+| covers | string | no | ≤ 160 chars; the "Covers" line on the card |
+| preview | `terminal` \| `checks` object | no | decorative card "screenshot": `terminal` has `bar`, `badge`, `tree[]`, `lines[]`, `summary`; `checks` has `bar`, `badge`, `rows[]` |
 | body | Markdown | yes | must contain headings: Overview, Problem, How to use |
 
 ## Course (`src/content/courses/*.md`)
@@ -146,6 +166,19 @@ Relationship: Course 1 — * Lesson. Derived: previous/next lesson by `order`.
 | body | Markdown | yes | full review |
 
 Schema is `.strict()`: `rating` or `status` fields are rejected (FR-024).
+
+## Article (`src/content/articles/*.yaml`)
+
+External writing (e.g. Medium), shown in the "Lately" carousel.
+
+| Field | Type | Required | Rules |
+|---|---|---|---|
+| title | string | yes | ≤ 120 chars |
+| url | URL | yes | opens in a new tab |
+| platform | string | yes | e.g. "Medium" |
+| note | string | yes | ≤ 80 chars, e.g. "Locust · Python · in Uzbek" |
+| language | BCP 47 | no (default `en`) | language of the article itself |
+| order | int | yes | display order |
 
 ## State transitions
 

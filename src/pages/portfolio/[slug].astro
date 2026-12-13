@@ -15,7 +15,7 @@ const links = [
   d.links.demo && { href: d.links.demo, label: 'Live demo' },
 ].filter(Boolean) as { href: string; label: string }[];
 ---
-<ArticleLayout back={{ href: '/#portfolio', label: 'All projects' }} title={d.name} description={d.tagline} headings={headings} type="website">
+<ArticleLayout crumb={`portfolio/${project.id}`} back={{ href: '/#portfolio', label: 'All projects' }} title={d.name} description={d.tagline} headings={headings} type="website">
   <div slot="meta">
     <p class="lead">{d.tagline}</p>
     <dl class="project-facts" data-testid="project-facts">

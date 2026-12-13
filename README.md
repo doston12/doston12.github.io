@@ -31,9 +31,10 @@ name and field. Field reference: [data-model.md](specs/001-sdet-portfolio-site/d
 |---|---|
 | CV job | `src/content/experience/<year>-<slug>.yaml` |
 | Skill group | `src/content/skills/<nn>-<slug>.yaml` (no levels or percentages) |
-| Certification | `src/content/certifications/<slug>.yaml` (recognised certifications only, with `verifyUrl`) |
+| Certification | `src/content/certifications/<slug>.yaml` (recognised certifications only, with `seal` and `verifyUrl`) |
 | Blog post | `src/content/blog/<slug>.md` (`draft: true` keeps it unpublished) |
-| Project | `src/content/projects/<slug>.md` with `## Overview`, `## Problem`, `## How to use` |
+| Project | `src/content/projects/<slug>.md` with `## Overview`, `## Problem`, `## How to use` (optional `preview` draws the card's mock screenshot) |
+| Article (external, e.g. Medium) | `src/content/articles/<nn>-<slug>.yaml` with `title`, `url`, `platform`, `note`, `order` |
 | Course | `src/content/courses/<slug>.md` |
 | Lesson | `src/content/lessons/<course-slug>/<nn>-<slug>.md` with `course`, `order`, optional `youtubeId` |
 | Book review | `src/content/books/<slug>.md` (finished books only, no ratings) |

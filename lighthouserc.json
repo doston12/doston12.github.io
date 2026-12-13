@@ -4,10 +4,8 @@
       "staticDistDir": "./dist",
       "url": [
         "http://localhost/index.html",
-        "http://localhost/blog/testing-llm-features/index.html",
-        "http://localhost/portfolio/personal-website/index.html",
-        "http://localhost/courses/practical-api-testing-python/02-first-test/index.html",
-        "http://localhost/library/lessons-learned-software-testing/index.html"
+        "http://localhost/portfolio/pact-python-example-projects/index.html",
+        "http://localhost/portfolio/personal-website/index.html"
       ],
       "numberOfRuns": 3
     },

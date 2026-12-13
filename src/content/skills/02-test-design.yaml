@@ -1,0 +1,4 @@
+area: "Test design & management"
+order: 2
+wide: true
+skills: ["risk-based testing", "failure triage & root-cause analysis", "exploratory testing", "test planning", "test data management", "regression testing", "SQL", "TestRail", "Xray", "Jira"]

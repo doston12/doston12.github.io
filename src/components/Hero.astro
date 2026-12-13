@@ -1,0 +1,48 @@
+---
+/** Intro card: headline (page h1), pitch, quick facts, highlights and contact actions. */
+import { Image } from 'astro:assets';
+import { getProfile } from '../lib/collections';
+import { encodeEmail } from '../lib/content';
+const { data: p } = await getProfile();
+const [user, domain] = p.email.split('@');
+const initials = p.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const facts = [
+  p.experienceYears && { dt: 'Experience', dd: p.experienceYears },
+  { dt: 'Based in', dd: [p.location, p.workMode?.toLowerCase().replace('/', ' or ')].filter(Boolean).join(' · ') },
+  p.rightToWork && { dt: 'Right to work', dd: p.rightToWork },
+].filter(Boolean) as { dt: string; dd: string }[];
+---
+<section class="intro" id="intro" aria-labelledby="intro-h" data-testid="hero">
+  <div class="m-id rv" aria-hidden="true">
+    <div class="frame">
+      <div class="ph">{p.photo ? <Image src={p.photo} alt="" width={148} height={148} loading="eager" /> : <span class="ini">{initials}</span>}</div>
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bdr"></i>
+    </div>
+    <div><p class="nm">{p.name}</p><p class="role">{p.role}</p><p class="avail"><span class="dot"></span>open to work</p></div>
+  </div>
+
+  <div class="icard">
+    <div class="scene" aria-hidden="true">
+      <i class="glow b"></i><i class="glow a"></i><i class="glow d"></i><i class="glow c"></i>
+<pre class="code"><span class="k">def</span> test_create_order_matches_schema(client, payloads):
+    resp = client.orders.create(payloads.valid("Order"))
+    <span class="k">assert</span> resp.status_code == 201, resp.text
+    <span class="k">assert</span> schema("Order").is_valid(resp.json())</pre>
+    </div>
+    <div class="icontent">
+      <h1 id="intro-h" class="rv">{p.headline}</h1>
+      {p.intro.map((text, i) => <p class="p rv" style={`--d:${i + 2}`}>{text}</p>)}
+      <dl class="facts rv" style="--d:4" aria-label="Quick facts">
+        {facts.map((f) => <div><dt>{f.dt}</dt><dd>{f.dd}</dd></div>)}
+      </dl>
+      {p.highlights.length > 0 && (
+        <ul class="tags rv" style="--d:4" aria-label="Highlights">{p.highlights.map((h) => <li>{h}</li>)}</ul>
+      )}
+      <div class="actions rv" style="--d:5">
+        <a class="btn primary" href="#contact" data-email={encodeEmail(p.email)} data-testid="email-link">Email <span class="ar" aria-hidden="true">→</span><span class="visually-hidden" data-email-text>{user} [at] {domain}</span></a>
+        <a class="btn" href={p.linkedin} target="_blank" rel="noopener noreferrer" data-testid="linkedin-link">LinkedIn <span class="ar" aria-hidden="true">↗</span></a>
+        <button class="btn" type="button" data-print hidden>Download CV <span aria-hidden="true">↓</span></button>
+      </div>
+    </div>
+  </div>
+</section>

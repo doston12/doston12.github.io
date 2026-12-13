@@ -1,14 +1,23 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
 interface Props { items: CollectionEntry<'certifications'>[] }
 const { items } = Astro.props;
 ---
-<ul class="certs">
-  {items.map(({ data }) => (
-    <li class="certs__item" data-testid="certification">
-      <span class="certs__name">{data.name}</span>
-      <span class="certs__meta">{data.issuer} · <time datetime={data.date.toISOString().slice(0, 10)}>{data.date.getUTCFullYear()}</time></span>
-      {data.verifyUrl && <a class="certs__verify" href={data.verifyUrl} target="_blank" rel="noopener noreferrer">Verify<span class="visually-hidden"> {data.name}</span></a>}
-    </li>
+<div class="certs">
+  {items.map(({ data }, i) => (
+    <article class="cert rv" style={`--d:${i}`} data-testid="certification">
+      <div class="seal" aria-hidden="true">{data.seal}</div>
+      {data.verifyUrl && (
+        <a class="cert-li" href={data.verifyUrl} target="_blank" rel="noopener noreferrer" aria-label={`Verify ${data.name}`} title="View credential"><Icon name="external" /></a>
+      )}
+      <div>
+        <div class="meta certs__meta">
+          {[data.issuer, data.level].filter(Boolean).join(' · ')}
+          {data.date && <> · <time datetime={data.date.toISOString().slice(0, 10)}>{data.date.getUTCFullYear()}</time></>}
+        </div>
+        <h3>{data.name}</h3>
+      </div>
+    </article>
   ))}
-</ul>
+</div>

@@ -1,0 +1,4 @@
+area: "CI/CD & infra"
+order: 5
+wide: false
+skills: ["GitHub Actions", "GitLab CI", "Jenkins", "Git", "Docker", "AWS", "Datadog", "Linux"]

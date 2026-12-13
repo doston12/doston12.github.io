@@ -1,0 +1,17 @@
+---
+/** Status strip at the top of the main column: path, engagement, timezone, availability, theme toggle. */
+import { getProfile } from '../lib/collections';
+interface Props { crumb?: string }
+const { crumb = 'cv' } = Astro.props;
+const { data: p } = await getProfile();
+const slug = p.name.toLowerCase().replace(/\s+/g, '-');
+const availability = p.availability.note ?? { available: 'Available', limited: 'Limited availability', unavailable: 'Not available' }[p.availability.status];
+---
+<div class="strip" role="status" aria-label="Site status">
+  <span class="tri" aria-hidden="true">▶</span><span class="path">~/{slug} <i aria-hidden="true">/</i> <b>{crumb}</b></span>
+  <span class="fill" aria-hidden="true"></span>
+  <span class="meta">{p.engagementTypes && <span class="eng">{p.engagementTypes.replace(' · ', ' or ')} <span class="sep" aria-hidden="true">·</span> </span>}{p.timezone}</span>
+  <span class="sep s2" aria-hidden="true">·</span>
+  <span class:list={['open', `open--${p.availability.status}`]} data-testid="availability"><span class="dot" aria-hidden="true"></span>{availability}</span>
+  <button class="tgl" id="theme" type="button" aria-label="Toggle light or dark theme" hidden>Dark</button>
+</div>

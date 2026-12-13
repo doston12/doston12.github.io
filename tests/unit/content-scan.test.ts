@@ -27,7 +27,7 @@ describe('profile free text has no unsourced numeric claims', () => {
   for (const path of files('profile', /\.ya?ml$/)) {
     it(path.replace(CONTENT, 'src/content'), () => {
       const profile = parse(readFileSync(path, 'utf8'));
-      const texts: string[] = [profile.headline, profile.summary, ...(profile.services ?? []).flatMap((s: { title: string; description: string }) => [s.title, s.description])];
+      const texts: string[] = [profile.headline, profile.summary, ...(profile.intro ?? []), ...(profile.services ?? []).flatMap((s: { title: string; description: string }) => [s.title, s.description])];
       const claims = texts.map(findNumericClaim).filter(Boolean);
       expect(claims, 'Move quantified claims into an experience entry with an evidence link').toEqual([]);
     });

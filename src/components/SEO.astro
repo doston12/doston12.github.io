@@ -7,7 +7,7 @@ interface Props {
   type?: 'website' | 'article';
   noindex?: boolean;
 }
-const { title, description, image = '/og-default.png', type = 'website', noindex = false } = Astro.props;
+const { title, description, image = '/images/doston-matyakubov.jpg', type = 'website', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 ---

@@ -17,7 +17,11 @@ export async function getSkillGroups() {
 }
 
 export async function getCertifications() {
-  return (await getCollection('certifications')).sort(byDateDesc((c) => c.data.date));
+  return (await getCollection('certifications')).sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
+}
+
+export async function getArticles() {
+  return (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
 }
 
 export async function getEducation() {
@@ -64,14 +68,24 @@ export async function getTopic(id: string) {
 
 export { lessonSlug };
 
-/** One-page navigation: anchors into the home page; empty sections are hidden (FR-001). */
+/**
+ * Sidebar navigation. "home (cv)" with its on-page sections, then the content sections that have
+ * content (empty sections are hidden, FR-001). All links are absolute so they work from item pages.
+ */
 export async function getNavigation() {
-  const [posts, projects, courses, books] = await Promise.all([getPosts(), getProjects(), getCourses(), getBooks()]);
-  return [
-    { href: '/', label: 'CV', show: true },
-    { href: '/#blog', label: 'Blog', show: posts.length > 0 },
-    { href: '/#portfolio', label: 'Portfolio', show: projects.length > 0 },
-    { href: '/#courses', label: 'Courses', show: courses.length > 0 },
-    { href: '/#library', label: 'Library', show: books.length > 0 },
+  const [posts, projects, courses, books, articles] = await Promise.all([getPosts(), getProjects(), getCourses(), getBooks(), getArticles()]);
+  const sections = [
+    { href: '/#experience', label: 'experience', show: true },
+    { href: '/#portfolio', label: 'projects', show: projects.length > 0 },
+    { href: '/#services', label: 'what i do', show: true },
+    { href: '/#skills', label: 'skills', show: true },
+    { href: '/#certifications', label: 'certs & education', show: true },
+    { href: '/#lately', label: 'lately', show: articles.length > 0 },
   ].filter((item) => item.show);
+  const content = [
+    { href: '/#blog', label: 'blog', show: posts.length > 0 },
+    { href: '/#courses', label: 'courses', show: courses.length > 0 },
+    { href: '/#library', label: 'library', show: books.length > 0 },
+  ].filter((item) => item.show);
+  return { home: { href: '/', label: 'home (cv)' }, sections, content };
 }

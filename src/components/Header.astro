@@ -1,12 +1,66 @@
 ---
+/**
+ * Fixed left sidebar on desktop, compact top bar with a menu on mobile.
+ * Holds identity (photo, name, role), contact, the site navigation and quick links.
+ * In print it becomes the CV header (name + one plain contact line).
+ */
+import { Image } from 'astro:assets';
 import { getNavigation, getProfile } from '../lib/collections';
+import { encodeEmail } from '../lib/content';
+import Icon from './Icon.astro';
+
+interface Props { isHome?: boolean }
+const { isHome = false } = Astro.props;
 const [nav, profile] = await Promise.all([getNavigation(), getProfile()]);
+const p = profile.data;
+const [first, ...rest] = p.name.split(' ');
+const initials = p.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const [user, domain] = p.email.split('@');
+const encoded = encodeEmail(p.email);
+const bare = (url?: string) => url?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const printLine = [bare(p.linkedin), bare(p.github), bare(p.medium), p.location, p.rightToWork].filter(Boolean).join(' · ');
 ---
-<header class="site-header" data-testid="site-header">
-  <a class="site-header__name" href="/">{profile.data.name}</a>
-  <nav class="site-nav" aria-label="Main">
-    <ul class="site-nav__list">
-      {nav.map((item) => <li><a class="site-nav__link" href={item.href}>{item.label}</a></li>)}
-    </ul>
-  </nav>
-</header>
+<aside class="side" id="side" aria-label="Profile and navigation" data-testid="site-header">
+  <div class="mbar">
+    <span class="mk" aria-hidden="true">{initials}</span>
+    <span class="who"><b>{p.name}</b><span>{p.role}</span></span>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="sidebody"><span class="bars" aria-hidden="true"></span>MENU</button>
+  </div>
+  <div class="side-body" id="sidebody">
+    <div class="frame" aria-hidden="true">
+      <div class="ph">
+        {p.photo ? <Image src={p.photo} alt="" width={184} height={184} loading="eager" /> : <span class="ini">{initials}</span>}
+      </div>
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bdr"></i>
+    </div>
+    <p class="name">{first}<br /> {rest.join(' ')}</p>
+    <p class="role">{p.role}</p>
+    <a class="talk" href="#contact" data-email={encoded}><span>let's talk</span> <span class="ar" aria-hidden="true">→</span> <span data-email-text>{user} [at] {domain}</span></a>
+    {p.availability.status !== 'unavailable' && <p class="avail"><span class="dot" aria-hidden="true"></span>open to work</p>}
+    <p class="print-only"><span data-email-text>{user} [at] {domain}</span> · {printLine}</p>
+
+    <nav class="nav" aria-label="Main">
+      <p class="label" aria-hidden="true">// navigate</p>
+      <ul class="nav-list">
+        <li>
+          <a href={nav.home.href} aria-current={isHome ? 'page' : undefined}>{nav.home.label}</a>
+          <ul class="toc" aria-label="On this page">
+            {nav.sections.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          </ul>
+        </li>
+        {nav.content.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <dl class="side-meta">
+      <div><dt>BASE</dt><dd>{p.location}{p.workMode && ` · ${p.workMode}`}</dd></div>
+      {p.engagementTypes && <div><dt>MODE</dt><dd>{p.engagementTypes}</dd></div>}
+    </dl>
+    <div class="side-actions">
+      <a class="ib" href="#contact" data-email={encoded} aria-label="Email" title="Email"><Icon name="mail" /></a>
+      <a class="ib" href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" /></a>
+      {p.github && <a class="ib" href={p.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><Icon name="github" /></a>}
+      <button class="cv" type="button" data-print hidden>CV <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+</aside>

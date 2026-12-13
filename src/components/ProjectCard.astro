@@ -1,11 +1,53 @@
 ---
+/** Featured project card: decorative preview, label, name (links to the project page), what, covers, repo link. */
 import type { CollectionEntry } from 'astro:content';
-interface Props { project: CollectionEntry<'projects'> }
-const { project } = Astro.props;
+interface Props { project: CollectionEntry<'projects'>; index: number }
+const { project, index } = Astro.props;
 const d = project.data;
+const pv = d.preview;
+const label = `P/${String(index + 1).padStart(2, '0')} · ${d.technologies.slice(0, 3).join(' · ')}`;
+// let long snake_case names wrap after underscores
+const nameParts = d.name.split(/(?<=_)/);
 ---
-<article class="card project-card" data-testid="project-card">
-  <h3 class="card__title"><a href={`/portfolio/${project.id}/`}>{d.name}</a></h3>
-  <p class="card__text">{d.tagline}</p>
-  <p class="meta">{d.technologies.join(', ')} · <span class:list={['status', `status--${d.status}`]}>{d.status}</span></p>
+<article class="proj rv" style={`--d:${index % 3}`} data-testid="project-card">
+  {pv && (
+    <div class="shot" aria-hidden="true">
+      <div class="bar"><i></i>{pv.bar}{pv.badge && <b>{pv.badge}</b>}</div>
+      {pv.kind === 'terminal' ? (
+        <div class="ide">
+          {pv.tree && (
+            <div class="tree">{pv.tree.map((t) => <div class:list={{ o: t.open, a: t.active }}>{t.text.replace(/^ +/, (m) => ' '.repeat(m.length))}</div>)}</div>
+          )}
+          <div class="term">
+            {pv.lines.map((l) => (
+              <div>
+                {l.prompt && <><span class="pr">$</span> </>}
+                {l.tag && <><span class="gw">{l.tag.replace(/ /g, ' ')}</span> </>}
+                {l.ok && <><span class="ok">ok</span> </>}
+                {l.text.replace(/^ +/, (m) => ' '.repeat(m.length))}
+              </div>
+            ))}
+            {pv.summary && <div class="sum">{pv.summary}</div>}
+          </div>
+        </div>
+      ) : (
+        <div class="flk">
+          {pv.rows.map((r) => (
+            <div class="row"><span class="nm">{r.name}</span><span class="runs">{r.tone === 'eq' ? ' ' : '■■■■'}</span><span class:list={['st', r.tone]}>{r.status}</span></div>
+          ))}
+        </div>
+      )}
+    </div>
+  )}
+  <div class="proj-b">
+    <span class="lbl">{label}</span>
+    <h3><a href={`/portfolio/${project.id}/`}>{nameParts.map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</a></h3>
+    <p class="what">{d.tagline}</p>
+    {d.covers && <p class="out"><span>Covers</span>{d.covers}</p>}
+    <div class="links">
+      {d.links.repo && <a class="sbtn" href={d.links.repo} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> repository for {d.name}</span></a>}
+      {d.links.docs && <a class="sbtn" href={d.links.docs} target="_blank" rel="noopener noreferrer">Docs <span aria-hidden="true">↗</span></a>}
+      {d.links.demo && <a class="sbtn" href={d.links.demo} target="_blank" rel="noopener noreferrer">Demo <span aria-hidden="true">↗</span></a>}
+    </div>
+  </div>
 </article>

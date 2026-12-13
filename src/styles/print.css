@@ -1,11 +1,13 @@
-/* Print = clean CV (FR-009). Structural rules; visual polish comes with the design. */
+/* Print = clean CV (FR-009). The design's own print block (global.css) turns the sidebar into the CV
+   header; these rules hide everything that is not part of the CV. */
 @media print {
-  .site-header, .site-footer, .skip-link, .site-section, .contact-links__copy, .contact-links__print, [data-print] { display: none !important; }
-  html { background: #fff; color: #000; font-size: 11pt; }
-  .site-main { max-width: none; padding: 0; }
-  .cv-section { margin-top: 1.2em; }
-  .experience__item, .certs__item, .skills__group, .education__item { break-inside: avoid; }
+  .skip-link, .site-section, .lately, .toast, [data-print], .car-bar, .foot, .nav, .all-proj, .cert-li { display: none !important; }
+  .cert, .grp, .edu, .tile, .card li, .card-h { break-inside: avoid; }
+  .job { break-inside: auto !important; }
+  /* projects: two columns, name + one-line description only */
+  .projects { grid-template-columns: 1fr 1fr !important; }
+  .proj .out, .proj .lbl { display: none !important; }
+  .proj { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
   a { color: inherit; text-decoration: none; }
-  .experience a[href^="http"]::after, .certs__verify::after, .contact-links a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
 }

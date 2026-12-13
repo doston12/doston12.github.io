@@ -1,0 +1,18 @@
+---
+/** Numbered, two-tone section title ("01 WHERE I'VE / WORKED.") with an optional note or link on the right. */
+interface Props {
+  n: number;
+  id: string;
+  top: string;
+  dim: string;
+  note?: string;
+  link?: { href: string; label: string };
+}
+const { n, id, top, dim, note, link } = Astro.props;
+---
+<header class:list={['sec-h', 'rv', { 'side-note': note && !link, 'has-link': link }]}>
+  <span class="sec-n" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+  <div><h2 id={id}><span>{top}</span><span class="dim">{dim}</span></h2></div>
+  {link && <a class="all-proj" href={link.href} target="_blank" rel="noopener noreferrer"><span>{link.label}</span><i aria-hidden="true">→</i></a>}
+  {note && <p>{note}</p>}
+</header>

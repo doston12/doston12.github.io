@@ -1,37 +1,34 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatYearMonth } from '../lib/content';
+import { periodLabel } from '../lib/content';
 interface Props { items: CollectionEntry<'experience'>[] }
 const { items } = Astro.props;
-const engagementLabel = { employee: 'Full-time', contract: 'Contract', freelance: 'Freelance' } as const;
+const engagementLabel = { employee: '', contract: 'Contract', freelance: 'Freelance', internship: 'Internship' } as const;
 ---
-<ol class="experience">
-  {items.map(({ data }) => (
-    <li class="experience__item" data-testid="experience-item">
-      <article>
-        <header class="experience__header">
-          <h3 class="experience__role">{data.role}</h3>
-          <p class="experience__org">
+<ol class="tl">
+  {items.map(({ data }) => {
+    const period = periodLabel(data.start, data.end);
+    const badge = engagementLabel[data.engagement];
+    return (
+      <li class="job rv" data-testid="experience-item">
+        <div class="when">
+          <b><time datetime={data.start}>{period.main.split(' — ')[0]}</time>{period.main.includes(' — ') && ` — ${period.main.split(' — ')[1]}`}</b>{period.sub}
+        </div>
+        <div class="rail" aria-hidden="true"></div>
+        <article class="card">
+          <div class="card-h"><h3>{data.role}</h3>{badge && <span class="type c">{badge}</span>}</div>
+          <p class="org">
             {data.url && !data.confidential ? <a href={data.url}>{data.organisation}</a> : data.organisation}
+            {data.location && ` · ${data.location}`}
           </p>
-          <p class="experience__meta">
-            <time datetime={data.start}>{formatYearMonth(data.start)}</time>
-            {' – '}
-            {data.end === 'present' ? <span>Present</span> : <time datetime={data.end}>{formatYearMonth(data.end)}</time>}
-            {' · '}{engagementLabel[data.engagement]}{' · '}{data.location}
-          </p>
-        </header>
-        {data.summary && <p class="experience__summary">{data.summary}</p>}
-        <ul class="experience__outcomes">
-          {data.outcomes.map((o) => <li>{o}</li>)}
-        </ul>
-        {data.technologies && <p class="experience__tech"><span class="label">Tech:</span> {data.technologies.join(', ')}</p>}
-        {data.evidence && (
-          <p class="experience__evidence">
-            Evidence: {data.evidence.map((url, i) => <a href={url}>{`[${i + 1}]`}</a>)}
-          </p>
-        )}
-      </article>
-    </li>
-  ))}
+          {data.summary && <p class="experience__summary">{data.summary}</p>}
+          <ul class="experience__outcomes">{data.outcomes.map((o) => <li>{o}</li>)}</ul>
+          {data.technologies && <p class="tech"><span>TECH</span>{data.technologies.join(' · ')}</p>}
+          {data.evidence && (
+            <p class="experience__evidence">Evidence: {data.evidence.map((url, i) => <a href={url}>{`[${i + 1}]`}</a>)}</p>
+          )}
+        </article>
+      </li>
+    );
+  })}
 </ol>
